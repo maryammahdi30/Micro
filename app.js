@@ -115,9 +115,9 @@ const SLIDES = [
   { id: 17, lvl: 'MASTER', title: 'تحدي تتبع الكود (Trace the Code)', beats: 1,
     note: '4 مسائل عملية زي امتحانات الفاينال — احسبها في دماغك الأول وبعدين اكشف الحل!',
     tips: ['افتكر دايماً: <code>duration == 0</code> بيخرج بـ <code>return;</code> قبل الحساب.'] },
-  { id: 18, lvl: 'MASTER', title: 'الاختبار الشامل (10 أسئلة)', beats: 1,
-    note: '10 أسئلة تغطي المنهج كله من الصفر للاحتراف — هتحكم بنفسك على مستواك في الموضوع!',
-    tips: ['تقدر تعيد الاختبار في أي وقت أو تنسخ الكود كامل بتعليقات مصرية.'] }
+  { id: 18, lvl: 'MASTER', title: 'الاختبار الشامل (24 سؤال + مناقشة)', beats: 1,
+    note: '<b>14 سؤال اختبار</b> + <b>10 أسئلة مناقشة شفوية مع الدكتور</b>، ومعاهم بنك إجابات نموذجية جاهز قبل ما تدخل المناقشة!',
+    tips: ['استخدم تاب <b>مناقشة مع الدكتور</b> للتدريب، أو افتح <b>بنك أسئلة المناقشة (12)</b> لمراجعة سريعة.', 'تقدر تقلب بين الأسئلة بـ السابق/التالي أو تغيّر التصنيف في أي وقت.'] }
 ];
 
 /* ===== Audio Synthesizer (Optional real Buzzer Beep) ===== */
@@ -324,7 +324,7 @@ window.addEventListener('keydown', (e) => {
   }
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if (e.key === 'Escape') { toggleOverview(false); toggleTeachPanel(false); return; }
+  if (e.key === 'Escape') { toggleOverview(false); toggleTeachPanel(false); toggleVivaModal(false); return; }
   if (e.key.toLowerCase() === 'm' || e.key.toLowerCase() === 'o') { toggleOverview(); return; }
   if (e.key.toLowerCase() === 'p') { toggleTeachPanel(); return; }
   if (e.key.toLowerCase() === 'f') { toggleFullscreen(); return; }
@@ -881,59 +881,206 @@ function revealTrace(i, btn) {
   btn.textContent = show ? '🙈 أخفي الحل' : '👁 اكشف الحل خطوة خطوة';
 }
 
-/* ===== Slide 18: 10-Question Zero-to-Pro Master Quiz ===== */
+/* ===== Slide 18: 24-Question Master Quiz (14 Exam + 10 Viva) ===== */
 const QUIZ_QUESTIONS = [
-  { q: 'ما هو تردد الموجات فوق الصوتية اللي بيطلقه حساس HC-SR04؟', opts: ['40 Hz', '4 kHz', '40 kHz', '400 kHz'], ans: 2, exp: 'الحساس بيطلق 8 نبضات بتردد 40 kHz (أعلى من حد السمع البشري 20 kHz).' },
-  { q: 'ليه بنبعت نبضة HIGH على بن TRIG لمدة 10 ميكروثانية؟', opts: ['عشان نشغل البازر', 'عشان نأمر الحساس يطلق الموجات فوق الصوتية', 'عشان نمسح السيريال', 'عشان نحول ECHO لـ OUTPUT'], ans: 1, exp: 'داتا شيت HC-SR04 بتشترط نبضة HIGH مدتها 10µs على الأقل لبدء القياس.' },
-  { q: 'ما الفرق بين delayMicroseconds(10) و delay(10)؟', opts: ['نفس الشيء', 'delay(10) أبطأ بـ 10 مرات', 'delay(10) أبطأ بـ 1,000 مرة!', 'delayMicroseconds بتشتغل في setup بس'], ans: 2, exp: '1 ملي ثانية = 1,000 ميكروثانية، فـ delay(10) بتساوي 10,000 µs!' },
-  { q: 'إيه هي 30000UL في دالة pulseIn(ECHO, HIGH, 30000UL)؟', opts: ['سرعة الصوت', 'تردد البازر', 'أقصى وقت انتظار (Timeout) كـ unsigned long', 'زاوية الحساس'], ans: 2, exp: '30,000 µs = 30ms كحد أقصى للانتظار (حوالي 5.1 متر)، وUL تعني unsigned long.' },
-  { q: 'لو شيلنا return; من جوه if (duration == 0)، إيه اللي هيحصل لما مفيش جسم؟', opts: ['الكود يقف', 'المسافة هتتحسب 0 cm والبازر هيصفر بالغلط!', 'يطبع Error', 'مفيش فرق'], ans: 1, exp: 'لأن 0 × 0.0343 / 2 = 0.0 cm وده أقل من SAFE_DISTANCE (20)، فالبازر هيشتغل غلط!' },
-  { q: 'لو نسينا القسمة على 2.0 في معادلة المسافة، القراءة تطلع إيه؟', opts: ['نصف المسافة', 'ضعف المسافة الحقيقية (ذهاب + عودة)', 'صفر دايماً', 'المسافة الصح'], ans: 1, exp: 'زمن pulseIn بيشمل رحلة الصوت رايح للجسم وراجع للحساس.' },
-  { q: 'أنهي معادلة تدي نفس نتيجة duration * 0.0343 / 2.0 تقريباً؟', opts: ['duration / 58.3', 'duration * 58.3', 'duration / 343', 'duration * 2.0'], ans: 0, exp: 'لأن 2 / 0.0343 = 58.3، فالقسمة على 58.3 هي نفسها الضرب في 0.0343 ÷ 2.' },
-  { q: 'لو الجسم على بعد 20.0 cm بالظبط، إيه حالة البازر؟', opts: ['HIGH (يصفر)', 'LOW (ساكت)', 'No Echo', 'بيعلق'], ans: 1, exp: 'لأن الشرط distance < 20 (أصغر من فقط)، فـ 20 < 20 نتيجتها FALSE → البازر LOW.' },
-  { q: 'ليه الأفضل نستخدم millis() بدل delay(100) في المشاريع الكبيرة؟', opts: ['عشان أسهل في الحفظ', 'عشان millis() مش بيوقف/يجمد المعالج وبيسمح بمهام تانية', 'عشان millis() بيزود سرعة الصوت', 'عشان delay ممنوعة في Arduino'], ans: 1, exp: 'millis() بتشتغل بنظام Non-blocking فتقدر تقرأ زراير وتحدث شاشة وتتحكم في مواتير بدون تجميد.' },
-  { q: 'لو وصلت Passive Buzzer بنفس الكود (digitalWrite HIGH فقط)، إيه اللي هيحصل؟', opts: ['هيصفر عادي جداً', 'مش هيطلع نغمة مستمرة (محتاج tone() لتوليد تردد)', 'هيتحرق فوراً', 'هيقيس المسافة مكانه'], ans: 1, exp: 'الـ Passive Buzzer مفيهوش oscillator داخلي، فلازم دالة tone(pin, freq) لتشغيله بنغمة.' }
+  // --- EXAM (14) ---
+  { cat: 'exam', q: 'ما هو تردد الموجات فوق الصوتية اللي بيطلقه حساس HC-SR04؟', opts: ['40 Hz', '4 kHz', '40 kHz', '400 kHz'], ans: 2, exp: 'الحساس بيطلق 8 نبضات بتردد 40 kHz (أعلى من حد السمع البشري 20 kHz).' },
+  { cat: 'exam', q: 'ليه بنبعت نبضة HIGH على بن TRIG لمدة 10 ميكروثانية؟', opts: ['عشان نشغل البازر', 'عشان نأمر الحساس يطلق الموجات فوق الصوتية', 'عشان نمسح السيريال', 'عشان نحول ECHO لـ OUTPUT'], ans: 1, exp: 'داتا شيت HC-SR04 بتشترط نبضة HIGH مدتها 10µs على الأقل لبدء القياس.' },
+  { cat: 'exam', q: 'ما الفرق بين delayMicroseconds(10) و delay(10)؟', opts: ['نفس الشيء', 'delay(10) أبطأ بـ 10 مرات', 'delay(10) أبطأ بـ 1,000 مرة!', 'delayMicroseconds بتشتغل في setup بس'], ans: 2, exp: '1 ملي ثانية = 1,000 ميكروثانية، فـ delay(10) بتساوي 10,000 µs!' },
+  { cat: 'exam', q: 'إيه هي 30000UL في دالة pulseIn(ECHO, HIGH, 30000UL)؟', opts: ['سرعة الصوت', 'تردد البازر', 'أقصى وقت انتظار (Timeout) كـ unsigned long', 'زاوية الحساس'], ans: 2, exp: '30,000 µs = 30ms كحد أقصى للانتظار (حوالي 5.1 متر)، وUL تعني unsigned long.' },
+  { cat: 'exam', q: 'لو شيلنا return; من جوه if (duration == 0)، إيه اللي هيحصل لما مفيش جسم؟', opts: ['الكود يقف', 'المسافة هتتحسب 0 cm والبازر هيصفر بالغلط!', 'يطبع Error', 'مفيش فرق'], ans: 1, exp: 'لأن 0 × 0.0343 / 2 = 0.0 cm وده أقل من SAFE_DISTANCE (20)، فالبازر هيشتغل غلط!' },
+  { cat: 'exam', q: 'لو نسينا القسمة على 2.0 في معادلة المسافة، القراءة تطلع إيه؟', opts: ['نصف المسافة', 'ضعف المسافة الحقيقية (ذهاب + عودة)', 'صفر دايماً', 'المسافة الصح'], ans: 1, exp: 'زمن pulseIn بيشمل رحلة الصوت رايح للجسم وراجع للحساس.' },
+  { cat: 'exam', q: 'أنهي معادلة تدي نفس نتيجة duration * 0.0343 / 2.0 تقريباً؟', opts: ['duration / 58.3', 'duration * 58.3', 'duration / 343', 'duration * 2.0'], ans: 0, exp: 'لأن 2 / 0.0343 = 58.3، فالقسمة على 58.3 هي نفسها الضرب في 0.0343 ÷ 2.' },
+  { cat: 'exam', q: 'لو الجسم على بعد 20.0 cm بالظبط، إيه حالة البازر؟', opts: ['HIGH (يصفر)', 'LOW (ساكت)', 'No Echo', 'بيعلق'], ans: 1, exp: 'لأن الشرط distance < 20 (أصغر من فقط)، فـ 20 < 20 نتيجتها FALSE → البازر LOW.' },
+  { cat: 'exam', q: 'ليه الأفضل نستخدم millis() بدل delay(100) في المشاريع الكبيرة؟', opts: ['عشان أسهل في الحفظ', 'عشان millis() مش بيجمد المعالج وبيسمح بمهام تانية', 'عشان millis() بيزود سرعة الصوت', 'عشان delay ممنوعة في Arduino'], ans: 1, exp: 'millis() بتشتغل بنظام Non-blocking فتقدر تقرأ زراير وتحدث شاشة وتتحكم في مواتير بدون تجميد.' },
+  { cat: 'exam', q: 'لو وصلت Passive Buzzer بنفس الكود (digitalWrite HIGH فقط)، إيه اللي هيحصل؟', opts: ['هيصفر عادي جداً', 'مش هيطلع نغمة مستمرة (محتاج tone() لتوليد تردد)', 'هيتحرق فوراً', 'هيقيس المسافة مكانه'], ans: 1, exp: 'الـ Passive Buzzer مفيهوش oscillator داخلي، فلازم دالة tone(pin, freq) لتشغيله بنغمة.' },
+  { cat: 'exam', q: 'ليه بنعرّف duration كـ unsigned long مش int؟', opts: ['عشان int مش موجود في Arduino', 'عشان القيمة موجبة وممكن توصل لـ 30,000+ فتتعدى مدى int لو كبّرت الـ timeout', 'عشان بتخزن كسور عشرية', 'عشان تشتغل مع السيريال بس'], ans: 1, exp: 'نوع unsigned long بيخزن أرقام موجبة كبيرة جداً (حتى 4.2 مليار) وده اللي بترجعه pulseIn().' },
+  { cat: 'exam', q: 'ما هي المنطقة الميتة (Dead Zone) اللي الحساس مش بيقرأ فيها بدقة؟', opts: ['أقل من ~2 cm', 'بين 20 و 40 cm', 'أكثر من 10 cm فقط', 'مفيش منطقة ميتة'], ans: 0, exp: 'أقل من ~2 cm الموجة بترتد قبل ما الحساس يجهز للاستقبال، فبتحصل قراءات غير دقيقة.' },
+  { cat: 'exam', q: 'إزاي نمنع البازر من الرعشة/التقطيع لما المسافة تثبت حوالين 20 cm؟', opts: ['نشيل return;', 'نستخدم Hysteresis (حد تشغيل 20 وحد إيقاف 23 مثلاً)', 'نقلل delay لـ 0', 'نلغي ECHO'], ans: 1, exp: 'الـ Hysteresis بتعمل فرق بسيط (Deadband) بين حد التشغيل والإيقاف فيبطل البازر يفتح ويقفل بسرعة.' },
+  { cat: 'exam', q: 'لو مدخل Serial.begin(9600) في الكود، لازم نختار إيه في Serial Monitor؟', opts: ['115200', '4800', '9600 baud بالظبط', 'أي رقم عادي'], ans: 2, exp: 'لو اختلف الـ Baud Rate بين الكود والمونيتور، الكلام بيطلع رموز غريبة غير مفهومة.' },
+
+  // --- VIVA / DISCUSSION WITH DOCTOR (10) ---
+  { cat: 'viva', q: 'الدكتور سألك: ليه اخترت حساس HC-SR04 مش حساس IR (الأشعة تحت الحمراء)؟', opts: ['عشان أرخص وبس', 'عشان الموجات فوق الصوتية مش بتتأثر بالضوء أو لون الجسم وبتدي مسافة دقيقة بالسنتي', 'عشان بيشتغل تحت المية', 'عشان بيحتاج 12V'], ans: 1, exp: 'إجابة نموذجية: حساس IR بيتأثر بضوء الشمس واللون الأسود وبيكون قريب المدى، بينما HC-SR04 بيقيس مسافة حقيقية لحد 4m ومش بيتأثر بالضوء أو لون الجسم.' },
+  { cat: 'viva', q: 'الدكتور سألك: جبت الرقم 0.0343 منين في المعادلة؟', opts: ['رقم ثابت عشوائي', 'سرعة الصوت ~343 m/s = 0.0343 cm/µs عند درجة حرارة ~20°C', 'تردد الأردوينو', 'مدة نبضة TRIG'], ans: 1, exp: 'التحويل: 343 m/s × 100 cm/m ÷ 1,000,000 µs/s = 0.0343 cm/µs. ولو الحرارة اتغيرت بتتغير سرعة الصوت قليلاً.' },
+  { cat: 'viva', q: 'الدكتور سألك: لو الجو بقى حر جداً (مثلاً 40°C)، قراءة المسافة هتتأثر؟', opts: ['لأ، ملهاش علاقة', 'أيوه، سرعة الصوت بتزيد مع الحرارة فالقراءة ممكن تطلع أصغر شوية لو مثبتين 0.0343', 'البازر هيتحرق', 'المسافة هتطلع صفر'], ans: 1, exp: 'المعادلة الدقيقة: c = 331.3 + 0.606 × T (m/s). الحل الاحترافي: تضيف حساس حرارة (زي DHT11/LM35) وتعوض السرعة في الكود.' },
+  { cat: 'viva', q: 'الدكتور سألك: ليه بنعمل digitalWrite(TRIG, LOW) لمدة 2µs قبل نبضة الـ 10µs؟', opts: ['عشان نطفي اللمبة', 'عشان نضمن بداية نظيفة (Clean Rising Edge) بدون أي شوشرة قديمة قبل الـ Trigger', 'عشان نقلل استهلاك الكهرباء بس', 'ملهاش أي لازمة'], ans: 1, exp: 'إجابة قوية: ده بيضمن إن الإشارة تبدأ من 0V صافي فالحساس يلقط الـ Rising Edge والـ 10µs HIGH بدقة.' },
+  { cat: 'viva', q: 'الدكتور سألك: لو الجسم اللي قدام الحساس كان قماش أو إسفنج أو بزاوية مائلة، إيه اللي يحصل؟', opts: ['القراءة تبقى أدق', 'القماش بيمتص الصوت والمايل بيحيد الصدى فممكن يحصل No Echo أو قراءة غلط', 'المدى بيزيد لـ 10 متر', 'مش هيحصل فرق'], ans: 1, exp: 'الموجات فوق الصوتية بتحتاج سطح صلب ومستوي (عمودي) عشان ترتد صح لمستقبل الـ Receiver.' },
+  { cat: 'viva', q: 'الدكتور سألك: لو استخدمت ESP32 بدل Arduino Uno، إيه التحذير المهم في التوصيل؟', opts: ['مفيش أي تحذير', 'بن ECHO بيطلع 5V وESP32 بيتحمل 3.3V بس، فلازم Voltage Divider لحمايته!', 'لازم نشيل VCC', 'نبدل GND بـ 5V'], ans: 1, exp: 'نقطة تميز قدام الدكتور: استخدام مقاومتين (مثلاً 1kΩ و2kΩ) على بن ECHO لتخفيض الـ 5V لـ ~3.3V.' },
+  { cat: 'viva', q: 'الدكتور سألك: إيه أقصى مسافة تقريباً تقدر تقيسها لو الـ timeout = 30000µs؟', opts: ['50 cm', '1.5 m', 'حوالي 5.1 m نظرياً (وعملياً مدى الحساس 4 m)', '40 m'], ans: 2, exp: 'الحساب: 30,000 × 0.0343 ÷ 2 = 514.5 cm ≈ 5.1 m، وده بيغطي مدى HC-SR04 العملي (2–400 cm) وميعلقش الكود.' },
+  { cat: 'viva', q: 'الدكتور سألك: ليه حطيت delay(100) في آخر الـ loop؟', opts: ['عشان الكود يبقى طويل', 'لمنع تداخل صدى القياس القديم مع الجديد وتنظيم سرعة القراءات (~10 مرات/ثانية)', 'عشان السيريال ميشتغلش غير بيه', 'عشان الحساس يبرد'], ans: 1, exp: 'الداتا شيت بتوصي بانتظار 60ms على الأقل بين كل دورة قياس عشان الموجة القديمة تتلاشى وميحصلش Crosstalk.' },
+  { cat: 'viva', q: 'الدكتور سألك: إزاي تحسن دقة القراءة لو القيم بتطلع فيها Noise أو قفزات فجائية؟', opts: ['نقسم على 4 بدل 2', 'نستخدم Moving Average أو Median Filter لأخذ متوسط/وسيط آخر عدة قراءات', 'نرفع سرعة البازر', 'نشيل pinMode'], ans: 1, exp: 'الـ Median Filter ممتاز لإزالة القراءات الشاذة (Spikes)، والـ Moving Average بينعّم القراءة جداً.' },
+  { cat: 'viva', q: 'الدكتور سألك: لو طلبت منك تحول المشروع لنظام ركن عربيات عملي، هتضيف إيه؟', opts: ['مفيش حاجة تتضاف', 'تدرّج نغمة البازر حسب القرب + شاشة LCD + لمبات LED (أخضر/أصفر/أحمر) + millis()', 'تزيل البازر', 'تكتب delay(5000)'], ans: 1, exp: 'إجابة تبين فهم هندسي: تحويل الإنذار لمتدرج + Visual feedback (LCD/LEDs) + Non-blocking code بـ millis().' }
+];
+
+const VIVA_QA = [
+  { q: 'فكرة المشروع باختصار في 20 ثانية؟', a: 'مشروع نظام إنذار مسافة بـ <b>Arduino Uno</b> وحساس <b>HC-SR04</b>. الحساس بيبعت موجات فوق صوتية بتردد <b>40 kHz</b>، يحسب زمن الذهاب والعودة بالميكروثانية، ويحوله لمسافة بالسنتي. لو الجسم قرب أقل من <b>20 cm</b> بيشغّل البازر، ولو مفيش صدى بيطبع <b>No Echo</b> ويقفل البازر للأمان.' },
+  { q: 'ليه اخترت HC-SR04 مش IR؟', a: 'لأن حساس <b>IR</b> بيتأثر بضوء الشمس ولون/لمعان الجسم (الأسود بيمتصه)، ومداه قصير. أما <b>HC-SR04</b> بيشتغل بالصوت فمش بيتأثر بالضوء ولا الألوان، ومداه أكبر (<b>2–400 cm</b>) ودقته ثابتة بالسنتيمتر.' },
+  { q: 'الرقم 0.0343 جه منين وليه قسمنا على 2؟', a: 'سرعة الصوت في الهوا عند ~20°C هي <b>343 m/s</b> = <b>34,300 cm/s</b> = <b>0.0343 cm/µs</b>. وقسمنا على <b>2</b> لأن الزمن اللي بترجعه <b>pulseIn()</b> هو زمن رحلة الصوت <b>ذهاب وعودة</b>، وإحنا عايزين المسافة الواحدة بس.' },
+  { q: 'إيه اللي يحصل لو درجة الحرارة اتغيرت (حر أو برد شديد)؟', a: 'سرعة الصوت بتعتمد على الحرارة: <b>c = 331.3 + 0.606 × T</b>. ففي الحر الصوت بيبقى أسرع قليلاً، وممكن نحسن الدقة بإضافة حساس حرارة (زي <b>DHT11</b> أو <b>LM35</b>) ونعوض السرعة ديناميكياً في الكود.' },
+  { q: 'ليه عملنا TRIG = LOW لمدة 2µs وبعدين HIGH لمدة 10µs؟', a: 'عشان نضمن بداية نضيفة (<b>Clean Rising Edge</b>) من 0V، وبعدها نبضة <b>10µs HIGH</b> هي الشرط اللي في داتا شيت HC-SR04 عشان يطلق <b>8 نبضات</b> بتردد 40 kHz.' },
+  { q: 'إيه فايدة 30000UL في pulseIn وليه UL؟', a: 'ده <b>Timeout</b> أقصاه <b>30,000 µs (30ms)</b> عشان الكود ميعلقش لو مفيش صدى (يعادل ~5.1 متر ذهاب وعودة). و<b>UL</b> يعني <b>unsigned long</b> عشان نضمن مطابقة نوع البيانات وعدم حدوث Overflow.' },
+  { q: 'ليه حطينا return; جوه if (duration == 0)؟', a: 'لو شيلنا <b>return;</b> الكود هيكمل ويعوض <b>0 × 0.0343 / 2 = 0 cm</b>، وده أقل من <b>SAFE_DISTANCE (20)</b>، فالبازر هيصفر بالغلط لما يكون مفيش جسم أصلاً!' },
+  { q: 'ليه استعملت unsigned long لـ duration و float لـ distance؟', a: 'لأن <b>duration</b> عدد صحيح موجب وممكن يكبر، فـ <b>unsigned long</b> مناسب تماماً لـ <b>pulseIn()</b>. أما <b>distance</b> ففيها كسور عشرية بعد الضرب في 0.0343 والقسمة على 2، فمحتاجين <b>float</b>.' },
+  { q: 'إيه الفرق بين Active Buzzer و Passive Buzzer؟', a: 'الـ <b>Active</b> جواه دائرة توليد تردد (Oscillator) فبيصفر بمجرد <b>digitalWrite HIGH</b>. أما الـ <b>Passive</b> محتاج نغمة متغيرة بـ <b>tone(pin, freq)</b> وميزة ده إنه يقدر يطلع نغمات مختلفة حسب القرب.' },
+  { q: 'إيه عيوب حساس HC-SR04 وإزاي تتغلب عليها؟', a: '<b>1)</b> منطقة ميتة أقل من 2 cm. <b>2)</b> الأسطح المائلة أو الماصة للصوت (قماش/إسفنج). <b>3)</b> قراءات شاذة (Noise). <b>الحل:</b> فلتر <b>Median / Moving Average</b> + زاوية تركيب مظبوطة + أو دمج حساس تاني زي <b>ToF VL53L0X</b>.' },
+  { q: 'لو هنركب الحساس على ESP32 أو Raspberry Pi؟', a: 'دول شغالين بـ <b>3.3V logic</b>، بينما بن <b>ECHO</b> في HC-SR04 بيطلع <b>5V</b> وممكن يتلف البن. الحل نركّب <b>Voltage Divider</b> (مثلاً مقاومتين <b>1kΩ</b> و<b>2kΩ</b>) أو نستخدم نسخة <b>HC-SR04P</b> اللي بتدعم 3.3V.' },
+  { q: 'إزاي تطور المشروع لو اتطلب منك نسخة أحترافية؟', a: 'استبدال <b>delay()</b> بـ <b>millis()</b> (Non-blocking)، إضافة <b>Hysteresis</b> لمنع تقطيع البازر عند 20 cm، <b>Moving Average Filter</b>، شاشة <b>LCD/OLED</b> + لمبات <b>LED</b> متدرجة، وإنذار بنغمة بتتسارع كل ما الجسم يقرب.' }
 ];
 
 const Quiz = (() => {
-  let idx = 0, score = 0, answered = false;
+  let category = 'all';
+  let idx = 0;
+  const answers = new Map(); // globalIndex -> chosen option index
+
+  function activeIndices() {
+    const out = [];
+    QUIZ_QUESTIONS.forEach((item, gi) => {
+      if (category === 'all' || item.cat === category) out.push(gi);
+    });
+    return out;
+  }
+
+  function calcStats(list) {
+    let correct = 0, answeredCount = 0;
+    list.forEach(gi => {
+      if (answers.has(gi)) {
+        answeredCount++;
+        if (answers.get(gi) === QUIZ_QUESTIONS[gi].ans) correct++;
+      }
+    });
+    return { correct, answeredCount, total: list.length };
+  }
+
   function render() {
-    const q = QUIZ_QUESTIONS[idx]; answered = false;
-    document.getElementById('qProgBadge').textContent = `سؤال ${idx + 1} من ${QUIZ_QUESTIONS.length}`;
-    document.getElementById('qScoreBadge').textContent = `النتيجة: ${score} / ${QUIZ_QUESTIONS.length}`;
+    const list = activeIndices();
+    if (!list.length) return;
+    if (idx >= list.length) idx = list.length - 1;
+    if (idx < 0) idx = 0;
+
+    const gi = list[idx];
+    const q = QUIZ_QUESTIONS[gi];
+    const chosen = answers.has(gi) ? answers.get(gi) : null;
+    const stats = calcStats(list);
+
+    document.querySelectorAll('.quiz-tab').forEach(t => t.classList.toggle('on', t.dataset.qcat === category));
+    document.getElementById('qProgBadge').textContent = `سؤال ${idx + 1} من ${list.length}`;
+    document.getElementById('qScoreBadge').textContent = `النتيجة: ${stats.correct} / ${list.length}`;
+
+    const pill = document.getElementById('qCatPill');
+    if (pill) {
+      if (q.cat === 'viva') {
+        pill.className = 'quiz-cat-pill viva';
+        pill.textContent = '🎤 سؤال مناقشة مع الدكتور';
+      } else {
+        pill.className = 'quiz-cat-pill';
+        pill.textContent = '📝 سؤال اختبار (نظري وعملي)';
+      }
+    }
+
     document.getElementById('qText').textContent = q.q;
     const letters = ['أ', 'ب', 'ج', 'د'];
     const optsEl = document.getElementById('qOpts');
     optsEl.innerHTML = q.opts.map((opt, i) => `<button class="quiz-opt" data-oi="${i}"><span class="opt-letter">${letters[i]}</span><span>${opt}</span></button>`).join('');
-    optsEl.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => choose(parseInt(btn.dataset.oi, 10))));
-    const fb = document.getElementById('qFeedback'); fb.className = 'quiz-feedback'; fb.textContent = '';
-    const nb = document.getElementById('qNextBtn'); nb.disabled = true;
-    nb.textContent = idx === QUIZ_QUESTIONS.length - 1 ? 'شوف النتيجة النهائية' : 'السؤال اللي بعده ←';
-  }
-  function choose(oi) {
-    if (answered) return; answered = true;
-    const q = QUIZ_QUESTIONS[idx], buttons = document.querySelectorAll('#qOpts .quiz-opt');
-    buttons.forEach((b, i) => { b.disabled = true; if (i === q.ans) b.classList.add('correct'); else if (i === oi) b.classList.add('wrong'); });
+    optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+      const oi = parseInt(btn.dataset.oi, 10);
+      if (chosen !== null) {
+        btn.disabled = true;
+        if (oi === q.ans) btn.classList.add('correct');
+        else if (oi === chosen) btn.classList.add('wrong');
+      } else {
+        btn.addEventListener('click', () => choose(gi, oi));
+      }
+    });
+
     const fb = document.getElementById('qFeedback');
-    if (oi === q.ans) { score++; fb.className = 'quiz-feedback show ok'; fb.innerHTML = `<b>✓ إجابة ممتازة!</b> ${q.exp}`; }
-    else { fb.className = 'quiz-feedback show bad'; fb.innerHTML = `<b>✕ مش دقيقة!</b> ${q.exp}`; }
-    document.getElementById('qScoreBadge').textContent = `النتيجة: ${score} / ${QUIZ_QUESTIONS.length}`;
-    document.getElementById('qNextBtn').disabled = false;
-  }
-  function next() {
-    if (idx < QUIZ_QUESTIONS.length - 1) { idx++; render(); }
-    else {
-      const fb = document.getElementById('qFeedback'); fb.className = 'quiz-feedback show ok';
-      const msg = score === 10 ? '🏆 10/10 — مهندس محترف! قفلت الموضوع تماماً!' :
-                  score >= 8 ? `🔥 ${score}/10 — ممتاز جداً! أنت فاهم من الصفر للاحتراف!` :
-                  score >= 5 ? `👏 ${score}/10 — كويس جداً! راجع الشرائح اللي وقعت فيها وجرب تاني.` :
-                               `💪 ${score}/10 — بداية حلوة! امشي على الـ 4 مراحل تاني وهتقفلها.`;
-      fb.innerHTML = `<b>${msg}</b>`;
-      document.getElementById('qNextBtn').disabled = true;
+    if (chosen !== null) {
+      if (chosen === q.ans) {
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = `<b>✓ إجابة ممتازة!</b> ${q.exp}`;
+      } else {
+        fb.className = 'quiz-feedback show bad';
+        fb.innerHTML = `<b>✕ مش دقيقة!</b> ${q.exp}`;
+      }
+    } else {
+      fb.className = 'quiz-feedback';
+      fb.textContent = '';
     }
+
+    const prevBtn = document.getElementById('qPrevBtn');
+    const nextBtn = document.getElementById('qNextBtn');
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      nextBtn.textContent = idx === list.length - 1 ? 'شوف النتيجة النهائية 🏆' : 'السؤال اللي بعده ←';
+    }
+    const scrollBox = document.querySelector('.quiz-scroll');
+    if (scrollBox && chosen === null) scrollBox.scrollTop = 0;
   }
-  return { init: render, next, reset: () => { idx = 0; score = 0; render(); } };
+
+  function choose(gi, oi) {
+    if (answers.has(gi)) return;
+    answers.set(gi, oi);
+    render();
+  }
+
+  function showSummary() {
+    const list = activeIndices();
+    const { correct, answeredCount, total } = calcStats(list);
+    const pct = Math.round((correct / Math.max(1, total)) * 100);
+    const fb = document.getElementById('qFeedback');
+    fb.className = 'quiz-feedback show ok';
+    const headline =
+      pct === 100 ? `🏆 ${correct}/${total} (100%) — ممتازة جداً! قفلتي الامتحان والمناقشة تماماً!` :
+      pct >= 80   ? `🔥 ${correct}/${total} (${pct}%) — أداء رائع! جاهزة تماماً للامتحان ومناقشة الدكتور!` :
+      pct >= 50   ? `👏 ${correct}/${total} (${pct}%) — كويس جداً! راجعي الأسئلة اللي فاتتك وجربي تاني.` :
+                    `💪 ${correct}/${total} (${pct}%) — بداية حلوة! راجعي بنك أسئلة المناقشة وهتقفلّيها.`;
+    const extra = answeredCount < total ? `<br><span style="font-size:17px;color:var(--muted);">جاوبتي ${answeredCount} من أصل ${total} سؤال — ارجعي بالسابق لو حابة تكملي الباقي.</span>` : '';
+    fb.innerHTML = `<b>${headline}</b>${extra}`;
+    const scrollBox = document.querySelector('.quiz-scroll');
+    if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+  }
+
+  function next() {
+    const list = activeIndices();
+    if (idx < list.length - 1) { idx++; render(); }
+    else showSummary();
+  }
+
+  function prev() {
+    if (idx > 0) { idx--; render(); }
+  }
+
+  function setCategory(cat) {
+    category = cat;
+    idx = 0;
+    render();
+  }
+
+  function reset() {
+    activeIndices().forEach(gi => answers.delete(gi));
+    idx = 0;
+    render();
+  }
+
+  return { init: render, next, prev, setCategory, reset };
 })();
+
+/* ===== Oral Defense / Viva Modal ===== */
+function buildViva() {
+  const el = document.getElementById('vivaList');
+  if (!el) return;
+  el.innerHTML = VIVA_QA.map((item, i) => `
+    <div class="viva-item">
+      <div class="viva-q"><span class="vnum">Q${String(i + 1).padStart(2, '0')}</span>${item.q}</div>
+      <div class="viva-a">${item.a}</div>
+    </div>
+  `).join('');
+}
+function toggleVivaModal(force) {
+  const m = document.getElementById('vivaModal');
+  if (!m) return;
+  m.classList.toggle('on', typeof force === 'boolean' ? force : !m.classList.contains('on'));
+}
 
 /* ===== Study Notes Panel (P) & Overview Modal (M) ===== */
 function updateTeachPanel() {
@@ -975,7 +1122,7 @@ function buildOverview() {
   if (!vp) return;
   vp.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return;
-    if (e.target.closest('input, button, a, .code-body, .term-body, #teachPanel, #overviewModal')) return;
+    if (e.target.closest('input, button, a, .code-body, .term-body, .quiz-scroll, #teachPanel, #overviewModal, #vivaModal')) return;
     sx = e.touches[0].clientX;
     sy = e.touches[0].clientY;
     tracking = true;
@@ -999,6 +1146,7 @@ function toggleFullscreen() {
 /* ===== Bootstrap ===== */
 (function boot() {
   buildOverview();
+  buildViva();
   setS2Signal(false);
   setSurface('hard');
   initBP();

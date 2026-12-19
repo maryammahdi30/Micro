@@ -120,7 +120,7 @@ distance = duration * 0.0343 / 2.0;</span>
             </svg>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
               <div class="metric-pill"><div class="mk">SLIDES</div><div class="mv" style="color:var(--accent);">18</div></div>
-              <div class="metric-pill"><div class="mk">QUIZ</div><div class="mv" style="color:var(--blue);">10 Qs</div></div>
+              <div class="metric-pill"><div class="mk">QUIZ + VIVA</div><div class="mv" style="color:var(--blue);">24 Qs</div></div>
               <div class="metric-pill"><div class="mk">LEVEL</div><div class="mv" style="color:var(--red);">0 → PRO</div></div>
             </div>
           </div>
@@ -1495,7 +1495,7 @@ distance = duration * 0.0343 / 2.0;</span>
       </section>
     </div>
 
-    <!-- ==================== SLIDE 18: 10-QUESTION MASTER QUIZ ==================== -->
+    <!-- ==================== SLIDE 18: 24-QUESTION MASTER QUIZ + VIVA ==================== -->
     <div class="pagewrap" id="pw18">
       <section class="slide" data-slide="18">
         <div class="bg-grid"></div>
@@ -1503,58 +1503,70 @@ distance = duration * 0.0343 / 2.0;</span>
         <header class="slide-head st">
           <div class="head-title-group">
             <div style="display:flex;gap:12px;align-items:center;">
-              <div class="kicker">FINAL MASTERY • 10-QUESTION QUIZ</div>
+              <div class="kicker">FINAL MASTERY • 24 QUESTIONS + VIVA PREP</div>
               <span class="lvl-badge master">LEVEL 4 • MASTER</span>
             </div>
-            <h2 class="slide-title">الاختبار الشامل: <span class="a">10 أسئلة</span> من الصفر للاحتراف</h2>
-            <p class="slide-sub">أسئلة نظري وعملي وفيزياء — كل إجابة بتتشرحلك فوراً باللهجة المصرية!</p>
+            <h2 class="slide-title">الاختبار الشامل: <span class="a">24 سؤال</span> + مناقشة الدكتور</h2>
+            <p class="slide-sub">14 سؤال نظري وعملي + 10 أسئلة مناقشة شفوية — كل إجابة بتتشرح فوراً باللهجة المصرية!</p>
           </div>
           <div class="slide-num"><b>18</b> / 18</div>
         </header>
 
         <div class="slide-body quiz-wrap">
           <div class="quiz-q-card st" style="--d:.08s;">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-                <span class="badge" id="qProgBadge">سؤال 1 من 10</span>
-                <span class="badge blue" id="qScoreBadge">النتيجة: 0 / 10</span>
+            <div class="quiz-top">
+              <div class="quiz-tabs" role="tablist" aria-label="تصنيف الأسئلة">
+                <button class="quiz-tab on" data-qcat="all" onclick="Quiz.setCategory('all')">الكل (24)</button>
+                <button class="quiz-tab" data-qcat="exam" onclick="Quiz.setCategory('exam')">📝 اختبار (14)</button>
+                <button class="quiz-tab" data-qcat="viva" onclick="Quiz.setCategory('viva')">🎤 مناقشة مع الدكتور (10)</button>
               </div>
-              <div class="quiz-q-text" id="qText" style="font-size:29px;">جاري تحميل السؤال...</div>
+              <div class="quiz-badges">
+                <span class="badge" id="qProgBadge">سؤال 1 من 24</span>
+                <span class="badge blue" id="qScoreBadge">النتيجة: 0 / 24</span>
+              </div>
+            </div>
+            <div class="quiz-scroll">
+              <div class="quiz-cat-pill" id="qCatPill">📝 سؤال اختبار</div>
+              <div class="quiz-q-text" id="qText">جاري تحميل السؤال...</div>
               <div class="quiz-opts" id="qOpts"></div>
               <div class="quiz-feedback" id="qFeedback"></div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
-              <button class="btn ghost" id="qResetBtn" onclick="Quiz.reset()">↻ إعادة الاختبار</button>
-              <button class="btn" id="qNextBtn" onclick="Quiz.next()" disabled>السؤال اللي بعده ←</button>
+            <div class="quiz-foot">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button class="btn ghost quiz-btn-sm" id="qPrevBtn" onclick="Quiz.prev()" disabled>→ السابق</button>
+                <button class="btn ghost quiz-btn-sm" id="qResetBtn" onclick="Quiz.reset()">↻ إعادة</button>
+              </div>
+              <button class="btn quiz-btn-sm" id="qNextBtn" onclick="Quiz.next()">السؤال اللي بعده ←</button>
             </div>
           </div>
 
-          <div class="col-stack st" style="--d:.16s;gap:16px;">
-            <div class="card accent">
-              <div class="card-h"><h3>الزتونة النهائية في 7 نقط</h3><span class="badge">CHEAT SHEET</span></div>
-              <ul style="padding-right:22px;display:grid;gap:9px;font-size:19.5px;line-height:1.48;color:var(--ink);">
+          <div class="col-stack st" style="--d:.16s;gap:13px;min-height:0;">
+            <div class="card accent" style="padding:18px 22px;">
+              <div class="card-h" style="margin-bottom:8px;"><h3 style="font-size:23px;">الزتونة النهائية في 7 نقط</h3><span class="badge">CHEAT SHEET</span></div>
+              <ul style="padding-right:20px;display:grid;gap:6px;font-size:18px;line-height:1.42;color:var(--ink);">
                 <li><b>40 kHz</b> فوق صوتي، مدى <b>2–400 cm</b>، زاوية <b>~15°</b></li>
                 <li><b>TRIG=7</b> (OUT) / <b>ECHO=6</b> (IN) / <b>BUZZER=8</b> (OUT)</li>
                 <li>نبضة <span class="ic">LOW 2µs</span> ← <span class="ic blue">HIGH 10µs</span> ← <span class="ic">LOW</span></li>
                 <li><span class="ic">pulseIn(ECHO, HIGH, 30000UL)</span> بترجع <span class="ic blue">unsigned long</span></li>
-                <li>لو <span class="ic red">duration == 0</span> → اطفي البازر، اطبع No Echo، اعمل <b>return</b></li>
+                <li>لو <span class="ic red">duration == 0</span> → اطفي البازر، No Echo، <b>return</b></li>
                 <li><span class="ic">distance = duration * 0.0343 / 2.0</span> (أو <span class="ic">÷ 58.3</span>)</li>
                 <li>للاحتراف: <b>Hysteresis</b> + <b>millis()</b> + <b>Moving Average</b></li>
               </ul>
             </div>
 
-            <div class="card white" style="display:flex;flex-direction:column;gap:12px;">
-              <h3>نسخة الكود المشروح جاهزة معاك</h3>
-              <p style="font-size:19px;">انسخ الكود كامل بتعليقات مصرية أو افتح لوحة الملخص (<span class="ic">P</span>) في أي شريحة.</p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn" style="font-size:18px;" onclick="copyCommentedCode()">📋 نسخ الكود المشروح</button>
-                <button class="btn soft" style="font-size:18px;" onclick="toggleTeachPanel(true)">📖 ملخص المذاكرة</button>
+            <div class="card white" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px;">
+              <h3 style="font-size:22px;">جاهزية المناقشة والكود</h3>
+              <p style="font-size:17.5px;line-height:1.45;">افتح بنك أسئلة المناقشة الشفوية بالإجابات النموذجية أو انسخ الكود المشروح.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn blue" style="font-size:16.5px;padding:10px 16px;" onclick="toggleVivaModal(true)">🎤 بنك أسئلة المناقشة (12)</button>
+                <button class="btn" style="font-size:16.5px;padding:10px 16px;" onclick="copyCommentedCode()">📋 نسخ الكود</button>
+                <button class="btn soft" style="font-size:16.5px;padding:10px 14px;" onclick="toggleTeachPanel(true)">📖 الملخص</button>
               </div>
             </div>
 
-            <div class="egy-tip">
+            <div class="egy-tip" style="padding:12px 16px;font-size:18px;">
               <span class="tip-ic">🏆</span>
-              <span>لو جبت <b>8/10 أو أكتر</b>، أنت رسمياً فاهم الموضوع من الصفر للاحتراف!</span>
+              <span>لو جبت <b>80% أو أكتر</b>، أنت جاهز تماماً للامتحان والمناقشة!</span>
             </div>
 
             <div class="author-card">
@@ -1637,6 +1649,20 @@ distance = duration * 0.0343 / 2.0;</span>
       <button class="tp-close" onclick="toggleOverview(false)" aria-label="إغلاق">✕</button>
     </div>
     <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
+
+<!-- ===== ORAL DEFENSE / VIVA Q&A MODAL ===== -->
+<div id="vivaModal" onclick="if(event.target===this) toggleVivaModal(false)">
+  <div class="ov-box viva-box">
+    <div class="ov-head">
+      <div>
+        <h3>🎤 بنك أسئلة المناقشة الشفوية مع الدكتور (12 سؤال وإجابة نموذجية)</h3>
+        <div class="ov-sub">مرتبة من الأساسي للمتقدم • إعداد وتصميم: مريم مهدي</div>
+      </div>
+      <button class="tp-close" onclick="toggleVivaModal(false)" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="viva-list" id="vivaList"></div>
   </div>
 </div>
 
