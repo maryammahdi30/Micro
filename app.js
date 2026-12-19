@@ -994,12 +994,14 @@ const Quiz = (() => {
 
     const fb = document.getElementById('qFeedback');
     if (chosen !== null) {
+      const nextLbl = idx === list.length - 1 ? 'شوف النتيجة النهائية 🏆' : 'السؤال اللي بعده ←';
+      const inlineBtn = `<button class="quiz-fb-next" type="button" onclick="Quiz.next()">${nextLbl}</button>`;
       if (chosen === q.ans) {
         fb.className = 'quiz-feedback show ok';
-        fb.innerHTML = `<b>✓ إجابة ممتازة!</b> ${q.exp}`;
+        fb.innerHTML = `<div class="quiz-fb-text"><b>✓ إجابة ممتازة!</b> ${q.exp}</div>${inlineBtn}`;
       } else {
         fb.className = 'quiz-feedback show bad';
-        fb.innerHTML = `<b>✕ مش دقيقة!</b> ${q.exp}`;
+        fb.innerHTML = `<div class="quiz-fb-text"><b>✕ مش دقيقة!</b> ${q.exp}</div>${inlineBtn}`;
       }
     } else {
       fb.className = 'quiz-feedback';
@@ -1035,7 +1037,7 @@ const Quiz = (() => {
       pct >= 50   ? `👏 ${correct}/${total} (${pct}%) — كويس جداً! راجعي الأسئلة اللي فاتتك وجربي تاني.` :
                     `💪 ${correct}/${total} (${pct}%) — بداية حلوة! راجعي بنك أسئلة المناقشة وهتقفلّيها.`;
     const extra = answeredCount < total ? `<br><span style="font-size:17px;color:var(--muted);">جاوبتي ${answeredCount} من أصل ${total} سؤال — ارجعي بالسابق لو حابة تكملي الباقي.</span>` : '';
-    fb.innerHTML = `<b>${headline}</b>${extra}`;
+    fb.innerHTML = `<div class="quiz-fb-text"><b>${headline}</b>${extra}</div><button class="quiz-fb-next" type="button" onclick="Quiz.reset()">↻ إعادة الاختبار</button>`;
     const scrollBox = document.querySelector('.quiz-scroll');
     if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
   }
