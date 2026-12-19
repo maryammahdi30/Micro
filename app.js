@@ -1,5 +1,6 @@
 /* ==========================================================
    HC-SR04 Ultrasonic Alarm — Zero to Pro Study Deck Engine
+   Created & Designed by: مريم مهدي (Maryam Mahdi)
    18 Slides • Egyptian Arabic • Animated • Offline-ready
    ========================================================== */
 
@@ -308,8 +309,8 @@ const Deck = (() => {
 /* ===== Stage Scaling & Keyboard ===== */
 let deckZoom = 1;
 function fitCanvas() {
-  const base = Math.min(window.innerWidth / 1920, (window.innerHeight - 62) / 1080);
-  document.documentElement.style.setProperty('--s', String(Math.max(0.25, base * deckZoom)));
+  const base = Math.min((window.innerWidth - 16) / 1920, (window.innerHeight - 70) / 1080);
+  document.documentElement.style.setProperty('--s', String(Math.max(0.18, base * deckZoom)));
 }
 function setZoom(next) { deckZoom = Math.min(2.2, Math.max(0.5, Math.round(next * 100) / 100)); fitCanvas(); }
 window.addEventListener('resize', fitCanvas);
@@ -340,6 +341,7 @@ function runBootIntro() {
   if (!boot || !term) return;
   const lines = [
     `<span class="p">$</span> arduino-cli compile --fqbn arduino:avr:uno ultrasonic_alarm.ino`,
+    `<span class="m">  → Author:</span> Maryam Mahdi (مريم مهدي)`,
     `<span class="m">  → Mode:</span> ZERO TO PRO (18 Slides • Physics • Timing • Lab • Quiz)`,
     `<span class="m">  → Sketch uses</span> 3,148 bytes (9%) of flash memory.`,
     `<span class="ok">[OK]</span> Ready! Launching interactive Egyptian Arabic deck... <span class="cur"></span>`
@@ -390,9 +392,9 @@ function setSurface(type) {
   if (type === 'hard') {
     document.getElementById('surfHard').className = 'btn active-tab';
     wall.setAttribute('transform', ''); wall.setAttribute('fill', '#cbd5e1'); wall.setAttribute('stroke', '#334155');
-    ret.setAttribute('d', 'M450 100 L92 100'); ret.setAttribute('stroke', '#047857'); ret.setAttribute('opacity', '1');
+    ret.setAttribute('d', 'M450 100 L92 100'); ret.setAttribute('stroke', '#db2777'); ret.setAttribute('opacity', '1');
     badge.className = 'badge'; badge.textContent = '✓ انعكاس ممتاز';
-    txt.setAttribute('fill', '#047857'); txt.textContent = 'الموجة بترجع كاملة ومستقيمة ← قراءة دقيقة جداً!';
+    txt.setAttribute('fill', '#db2777'); txt.textContent = 'الموجة بترجع كاملة ومستقيمة ← قراءة دقيقة جداً!';
     exp.innerHTML = 'الأجسام الصلبة المستوية زي الحيطة أو الكرتونة أو الإيد بتعكس الصوت بقوة ناحية عين الاستقبال <b>R</b>.';
   } else if (type === 'angled') {
     document.getElementById('surfAngled').className = 'btn active-tab';
@@ -503,11 +505,11 @@ function setEchoScenario(mode, silent = false) {
   if (!path) return;
   if (mode === 'ok') {
     okBtn.className = 'btn active-tab'; failBtn.className = 'btn ghost';
-    path.setAttribute('d', 'M70 182 H265 V146 H560 V182 H710'); path.setAttribute('stroke', '#047857');
+    path.setAttribute('d', 'M70 182 H265 V146 H560 V182 H710'); path.setAttribute('stroke', '#db2777');
     box.setAttribute('x', '265'); box.setAttribute('width', '295');
-    box.setAttribute('fill', 'rgba(4,120,87,0.08)'); box.setAttribute('stroke', '#047857');
+    box.setAttribute('fill', 'rgba(219,39,119,0.08)'); box.setAttribute('stroke', '#db2777');
     badge.className = 'badge'; badge.textContent = 'duration = 1166 µs (~20 cm)';
-    lbl.setAttribute('fill', '#047857'); lbl.textContent = 'duration = pulseIn() بيقيس العرض ده';
+    lbl.setAttribute('fill', '#db2777'); lbl.textContent = 'duration = pulseIn() بيقيس العرض ده';
     if (!silent) Deck.setBeat(0);
   } else {
     okBtn.className = 'btn ghost'; failBtn.className = 'btn red solid';
@@ -664,8 +666,8 @@ const Sim = (() => {
     }
   }
   function setLEDs(trig, echo, buzz) {
-    document.getElementById('ledTrig').setAttribute('fill', trig ? '#3b82f6' : '#1e293b');
-    document.getElementById('ledEcho').setAttribute('fill', echo ? '#10b981' : '#1e293b');
+    document.getElementById('ledTrig').setAttribute('fill', trig ? '#7dd3fc' : '#1e293b');
+    document.getElementById('ledEcho').setAttribute('fill', echo ? '#f472b6' : '#1e293b');
     document.getElementById('ledBuzz').setAttribute('fill', buzz ? '#ef4444' : '#1e293b');
     document.getElementById('simBuzzCore').setAttribute('fill', buzz ? '#dc2626' : '#334155');
     document.getElementById('simBuzzHalo').setAttribute('opacity', buzz ? '1' : '0');
@@ -953,15 +955,42 @@ function toggleOverview(force) {
   m.classList.toggle('on', typeof force === 'boolean' ? force : !m.classList.contains('on'));
 }
 function buildOverview() {
-  const lvlColors = { START: '#047857', ZERO: '#047857', CORE: '#1d4ed8', PRO: '#b45309', MASTER: '#dc2626' };
-  document.getElementById('ovGrid').innerHTML = SLIDES.map((s, i) => `
-    <button class="ov-card" onclick="Deck.goto(${i}, 0); toggleOverview(false);">
-      <div class="ov-num" style="color:${lvlColors[s.lvl] || 'var(--accent)'};">SLIDE ${String(s.id).padStart(2, '0')} • ${s.lvl}</div>
+  const lvlColors = { START: '#db2777', ZERO: '#db2777', CORE: '#0284c7', PRO: '#b45309', MASTER: '#dc2626' };
+  document.getElementById('ovGrid').innerHTML = SLIDES.map((s, i) => {
+    const col = lvlColors[s.lvl] || 'var(--accent)';
+    return `
+    <button class="ov-card" style="border-top-color:${col};" onclick="Deck.goto(${i}, 0); toggleOverview(false);">
+      <div class="ov-num" style="color:${col};">SLIDE ${String(s.id).padStart(2, '0')} • ${s.lvl}</div>
       <div class="ov-title">${s.title}</div>
       <div class="ov-beats">${s.beats > 1 ? `${s.beats} خطوات تفاعلية` : 'شريحة تفاعلية'}</div>
     </button>
-  `).join('');
+  `;
+  }).join('');
 }
+
+/* ===== Subtle Touch / Swipe Navigation ===== */
+(function initSwipe() {
+  let sx = 0, sy = 0, tracking = false;
+  const vp = document.querySelector('.viewport');
+  if (!vp) return;
+  vp.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    if (e.target.closest('input, button, a, .code-body, .term-body, #teachPanel, #overviewModal')) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  vp.addEventListener('touchend', (e) => {
+    if (!tracking || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) Deck.next();
+      else Deck.prev();
+    }
+  }, { passive: true });
+})();
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
   else document.exitFullscreen?.().catch(() => {});

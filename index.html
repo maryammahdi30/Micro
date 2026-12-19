@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>من الصفر للاحتراف | شرح تفاعلي لنظام HC-SR04 والإنذار</title>
+<meta name="author" content="مريم مهدي (Maryam Mahdi)">
+<meta name="description" content="عرض تفاعلي متكامل لشرح نظام HC-SR04 والإنذار بالأردوينو من الصفر للاحتراف — إعداد وتصميم مريم مهدي">
+<meta name="theme-color" content="#db2777">
+<title>من الصفر للاحتراف | شرح HC-SR04 والإنذار — إعداد مريم مهدي</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 43V21l14 14 14-14v22' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -37,7 +41,13 @@ distance = duration * 0.0343 / 2.0;</span>
 
         <div class="hero-wrap">
           <div class="hero-copy">
-            <div class="hero-tag st" style="--d:.05s;">ZERO TO PRO • ARDUINO UNO • HC-SR04</div>
+            <div class="hero-meta-row st" style="--d:.05s;">
+              <div class="hero-tag">ZERO TO PRO • ARDUINO UNO • HC-SR04</div>
+              <div class="author-pill" title="صاحبة العمل">
+                <span class="author-avatar" aria-hidden="true">م</span>
+                <span>إعداد وتصميم: <b>مريم مهدي</b></span>
+              </div>
+            </div>
             <h1 class="hero-title st" style="--d:.14s;">نظام إنذار المسافة<br><span>من الصفر للاحتراف</span></h1>
             <p class="hero-sub st" style="--d:.22s;">كورس تفاعلي مصغّر باللهجة المصرية — 18 شريحة بالأنيميشن والفيزياء والمحاكي والترقيات العملية</p>
             <div class="hero-chips st" style="--d:.30s;">
@@ -45,14 +55,14 @@ distance = duration * 0.0343 / 2.0;</span>
               <div class="hero-chip"><span class="dot-c blue"></span><span class="en">Line-by-Line Code</span></div>
               <div class="hero-chip"><span class="dot-c red"></span><span class="en">Pro Upgrades &amp; Quiz</span></div>
             </div>
-            <div class="st" style="display:flex;gap:14px;align-items:center;--d:.38s;">
+            <div class="st hero-actions" style="--d:.38s;">
               <button class="btn" style="font-size:24px;padding:15px 30px;" onclick="Deck.next()">ابدأ من الصفر ←</button>
               <button class="btn soft" style="font-size:21px;padding:15px 24px;" onclick="Deck.goto(12,0)">المحاكي لايف</button>
               <button class="btn ghost" style="font-size:21px;padding:15px 22px;" onclick="toggleOverview(true)">خريطة الـ 18 شريحة</button>
             </div>
             <div class="roadmap-row st" style="--d:.46s;">
               <button class="rm-pill" onclick="Deck.goto(1,0)"><div class="rm-k">01 • ZERO</div><div class="rm-t">الأساسيات والفيزياء</div></button>
-              <button class="rm-pill" onclick="Deck.goto(5,0)"><div class="rm-k" style="color:var(--blue);">02 • CORE</div><div class="rm-t">الكود سطر بسطر</div></button>
+              <button class="rm-pill" onclick="Deck.goto(4,0)"><div class="rm-k" style="color:var(--blue);">02 • CORE</div><div class="rm-t">الكود سطر بسطر</div></button>
               <button class="rm-pill" onclick="Deck.goto(12,0)"><div class="rm-k" style="color:var(--amber);">03 • PRO</div><div class="rm-t">المحاكي والاحتراف</div></button>
               <button class="rm-pill" onclick="Deck.goto(16,0)"><div class="rm-k" style="color:var(--red);">04 • MASTER</div><div class="rm-t">تتبع الكود والاختبار</div></button>
             </div>
@@ -70,32 +80,32 @@ distance = duration * 0.0343 / 2.0;</span>
                 </pattern>
               </defs>
               <rect width="680" height="410" fill="url(#sg1)"/>
-              <rect x="34" y="125" width="150" height="190" rx="14" fill="#0f766e" stroke="#115e59" stroke-width="3"/>
-              <rect x="52" y="145" width="114" height="28" rx="6" fill="#042f2e"/>
-              <text x="109" y="164" fill="#5eead4" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
+              <rect x="34" y="125" width="150" height="190" rx="14" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+              <rect x="52" y="145" width="114" height="28" rx="6" fill="#500724"/>
+              <text x="109" y="164" fill="#bae6fd" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
               <rect x="66" y="200" width="86" height="58" rx="4" fill="#1e293b"/>
               <text x="109" y="233" fill="#cbd5e1" font-family="JetBrains Mono" font-size="11" text-anchor="middle">ATmega328P</text>
-              <text x="172" y="281" fill="#ccfbf1" font-family="JetBrains Mono" font-size="11" text-anchor="end">D7  D6  D8</text>
-              <path d="M184 180 H238 V165 H272" fill="none" stroke="#1d4ed8" stroke-width="4" class="wire-flow"/>
-              <path d="M184 210 H238 V225 H272" fill="none" stroke="#047857" stroke-width="4" class="wire-flow"/>
+              <text x="172" y="281" fill="#fce7f3" font-family="JetBrains Mono" font-size="11" text-anchor="end">D7  D6  D8</text>
+              <path d="M184 180 H238 V165 H272" fill="none" stroke="#0ea5e9" stroke-width="4" class="wire-flow"/>
+              <path d="M184 210 H238 V225 H272" fill="none" stroke="#db2777" stroke-width="4" class="wire-flow"/>
               <path d="M184 290 H250 V345 H300" fill="none" stroke="#dc2626" stroke-width="4" class="wire-flow"/>
-              <rect x="272" y="135" width="90" height="120" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+              <rect x="272" y="135" width="90" height="120" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
               <circle cx="317" cy="170" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
               <circle cx="317" cy="170" r="14" fill="#1e293b"/>
-              <text x="317" y="174" fill="#60a5fa" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">T</text>
+              <text x="317" y="174" fill="#7dd3fc" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">T</text>
               <circle cx="317" cy="223" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
               <circle cx="317" cy="223" r="14" fill="#1e293b"/>
-              <text x="317" y="227" fill="#34d399" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">R</text>
-              <text x="317" y="123" fill="#1e3a8a" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">HC-SR04</text>
-              <path class="wave-ring" d="M368 148 Q384 170 368 192" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
-              <path class="wave-ring d2" d="M368 140 Q392 170 368 200" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/>
-              <path class="wave-ring d3" d="M368 132 Q400 170 368 208" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
-              <path class="wave-echo" d="M565 201 Q548 223 565 245" fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
-              <path class="wave-echo d2" d="M565 193 Q540 223 565 253" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+              <text x="317" y="227" fill="#f9a8d4" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">R</text>
+              <text x="317" y="123" fill="#0369a1" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">HC-SR04</text>
+              <path class="wave-ring" d="M368 148 Q384 170 368 192" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+              <path class="wave-ring d2" d="M368 140 Q392 170 368 200" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="wave-ring d3" d="M368 132 Q400 170 368 208" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>
+              <path class="wave-echo" d="M565 201 Q548 223 565 245" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+              <path class="wave-echo d2" d="M565 193 Q540 223 565 253" fill="none" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>
               <rect x="576" y="105" width="46" height="190" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
               <text x="599" y="205" fill="#991b1b" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 599 205)">OBJECT</text>
               <line x1="368" y1="85" x2="570" y2="85" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
-              <rect x="424" y="67" width="94" height="32" rx="8" fill="#ffffff" stroke="#d5dee8"/>
+              <rect x="424" y="67" width="94" height="32" rx="8" fill="#ffffff" stroke="#e5d6ea"/>
               <text x="471" y="88" fill="#0f172a" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="middle">14.2 cm</text>
               <g transform="translate(328,345)">
                 <circle class="buzzer-pulse" r="28" fill="none" stroke="#dc2626" stroke-width="3"/>
@@ -214,17 +224,17 @@ distance = duration * 0.0343 / 2.0;</span>
                 <span class="badge">EXECUTION FLOW</span>
               </div>
               <svg viewBox="0 0 760 170" style="width:100%;height:auto;">
-                <rect x="20" y="45" width="170" height="80" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-                <text x="105" y="78" fill="#1e3a8a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle">تشغيل البوردة</text>
+                <rect x="20" y="45" width="170" height="80" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                <text x="105" y="78" fill="#0369a1" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle">تشغيل البوردة</text>
                 <text x="105" y="106" fill="#475569" font-family="JetBrains Mono" font-size="14" text-anchor="middle">Power / Reset</text>
 
-                <line x1="192" y1="85" x2="255" y2="85" stroke="#1d4ed8" stroke-width="4" class="wire-flow"/>
+                <line x1="192" y1="85" x2="255" y2="85" stroke="#0ea5e9" stroke-width="4" class="wire-flow"/>
 
-                <rect x="255" y="45" width="190" height="80" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="3"/>
-                <text x="350" y="78" fill="#065f46" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">setup()</text>
-                <text x="350" y="106" fill="#047857" font-family="Cairo" font-size="16" font-weight="700" text-anchor="middle">مرة واحدة فقط</text>
+                <rect x="255" y="45" width="190" height="80" rx="14" fill="#d1fae5" stroke="#db2777" stroke-width="3"/>
+                <text x="350" y="78" fill="#be185d" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">setup()</text>
+                <text x="350" y="106" fill="#db2777" font-family="Cairo" font-size="16" font-weight="700" text-anchor="middle">مرة واحدة فقط</text>
 
-                <line x1="447" y1="85" x2="510" y2="85" stroke="#047857" stroke-width="4" class="wire-flow"/>
+                <line x1="447" y1="85" x2="510" y2="85" stroke="#db2777" stroke-width="4" class="wire-flow"/>
 
                 <rect x="510" y="45" width="210" height="80" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
                 <text x="615" y="78" fill="#92400e" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">loop()</text>
@@ -272,11 +282,11 @@ distance = duration * 0.0343 / 2.0;</span>
                 <b>&lt; 20 Hz</b>
                 <span>تحت سمعي (زلازل / رياح)</span>
               </div>
-              <div class="spec-seg" style="background:#dbeafe;color:#1e3a8a;border-left:2px solid #fff;border-right:2px solid #fff;">
+              <div class="spec-seg" style="background:#e0f2fe;color:#0369a1;border-left:2px solid #fff;border-right:2px solid #fff;">
                 <b>20 Hz – 20 kHz</b>
                 <span>مسموع للإنسان (كلام ومزيكا)</span>
               </div>
-              <div class="spec-seg" style="background:#047857;color:#fff;">
+              <div class="spec-seg" style="background:#db2777;color:#fff;">
                 <b>40 kHz ★ HC-SR04</b>
                 <span>فوق سمعي (خفافيش • سونار • حساس المسافة)</span>
               </div>
@@ -324,15 +334,15 @@ distance = duration * 0.0343 / 2.0;</span>
                 <button class="btn ghost" id="surfSoft" style="font-size:16px;padding:8px 14px;" onclick="setSurface('soft')">🧽 قماش / إسفنج</button>
               </div>
               <svg viewBox="0 0 640 212" style="width:100%;height:auto;background:#f8fafc;border:1px solid var(--line);border-radius:14px;">
-                <rect x="28" y="42" width="60" height="86" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
-                <text x="58" y="90" fill="#1e3a8a" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">T/R</text>
+                <rect x="28" y="42" width="60" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <text x="58" y="90" fill="#0369a1" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">T/R</text>
                 <!-- Outgoing wave -->
-                <line x1="92" y1="68" x2="450" y2="68" stroke="#1d4ed8" stroke-width="5" class="wire-flow"/>
+                <line x1="92" y1="68" x2="450" y2="68" stroke="#0ea5e9" stroke-width="5" class="wire-flow"/>
                 <!-- Dynamic reflection -->
-                <path id="surfReturnPath" d="M450 100 L92 100" fill="none" stroke="#047857" stroke-width="5" class="wire-flow"/>
+                <path id="surfReturnPath" d="M450 100 L92 100" fill="none" stroke="#db2777" stroke-width="5" class="wire-flow"/>
                 <!-- Target wall -->
                 <rect id="surfWall" x="458" y="24" width="38" height="122" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
-                <text id="surfResultTxt" x="320" y="186" fill="#047857" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">الموجة بترجع كاملة ومستقيمة ← قراءة دقيقة جداً!</text>
+                <text id="surfResultTxt" x="320" y="186" fill="#db2777" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">الموجة بترجع كاملة ومستقيمة ← قراءة دقيقة جداً!</text>
               </svg>
               <p id="surfExplain" style="font-size:19px;">الأجسام الصلبة المستوية زي الحيطة أو الكرتونة أو الإيد بتعكس الصوت بقوة ناحية عين الاستقبال <b>R</b>.</p>
             </div>
@@ -373,18 +383,18 @@ distance = duration * 0.0343 / 2.0;</span>
               </defs>
               <rect width="860" height="590" fill="url(#wg)"/>
               <g>
-                <rect x="60" y="130" width="235" height="325" rx="18" fill="#0f766e" stroke="#115e59" stroke-width="4"/>
+                <rect x="60" y="130" width="235" height="325" rx="18" fill="#ec4899" stroke="#be185d" stroke-width="4"/>
                 <rect x="44" y="168" width="36" height="52" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-                <rect x="92" y="156" width="170" height="38" rx="8" fill="#042f2e"/>
-                <text x="177" y="181" fill="#5eead4" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
+                <rect x="92" y="156" width="170" height="38" rx="8" fill="#500724"/>
+                <text x="177" y="181" fill="#bae6fd" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
                 <rect x="86" y="242" width="102" height="82" rx="8" fill="#1e293b"/>
                 <text x="137" y="278" fill="#cbd5e1" font-family="JetBrains Mono" font-size="13" text-anchor="middle">ATmega</text>
                 <text x="137" y="298" fill="#94a3b8" font-family="JetBrains Mono" font-size="12" text-anchor="middle">328P</text>
                 <circle cx="295" cy="185" r="8" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
                 <text x="278" y="191" fill="#fef3c7" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">5V</text>
-                <circle cx="295" cy="235" r="8" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
-                <text x="278" y="241" fill="#dbeafe" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D7 (TRIG)</text>
-                <circle cx="295" cy="285" r="8" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="295" cy="235" r="8" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+                <text x="278" y="241" fill="#e0f2fe" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D7 (TRIG)</text>
+                <circle cx="295" cy="285" r="8" fill="#f472b6" stroke="#1e293b" stroke-width="2"/>
                 <text x="278" y="291" fill="#d1fae5" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D6 (ECHO)</text>
                 <circle cx="295" cy="360" r="8" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
                 <text x="278" y="366" fill="#fee2e2" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D8 (BUZZ)</text>
@@ -392,17 +402,17 @@ distance = duration * 0.0343 / 2.0;</span>
                 <text x="278" y="421" fill="#e2e8f0" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">GND</text>
               </g>
               <g>
-                <rect x="490" y="70" width="305" height="190" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
-                <text x="642" y="102" fill="#1e3a8a" font-family="JetBrains Mono" font-size="19" font-weight="700" text-anchor="middle">HC-SR04 Ultrasonic</text>
+                <rect x="490" y="70" width="305" height="190" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                <text x="642" y="102" fill="#0369a1" font-family="JetBrains Mono" font-size="19" font-weight="700" text-anchor="middle">HC-SR04 Ultrasonic</text>
                 <circle cx="578" cy="176" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
                 <circle cx="578" cy="176" r="28" fill="#1e293b"/>
-                <text x="578" y="182" fill="#60a5fa" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">T</text>
+                <text x="578" y="182" fill="#7dd3fc" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">T</text>
                 <circle cx="708" cy="176" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
                 <circle cx="708" cy="176" r="28" fill="#1e293b"/>
-                <text x="708" y="182" fill="#34d399" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">R</text>
+                <text x="708" y="182" fill="#f9a8d4" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">R</text>
                 <text x="548" y="252" fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">VCC</text>
-                <text x="612" y="252" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">TRIG</text>
-                <text x="676" y="252" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">ECHO</text>
+                <text x="612" y="252" fill="#0284c7" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">TRIG</text>
+                <text x="676" y="252" fill="#db2777" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">ECHO</text>
                 <text x="740" y="252" fill="#0f172a" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">GND</text>
               </g>
               <g>
@@ -417,12 +427,12 @@ distance = duration * 0.0343 / 2.0;</span>
                 </g>
               </g>
               <path id="wirePower" d="M295 185 H390 V298 H548 V260" fill="none" stroke="#d97706" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-              <path id="wireTrig" d="M295 235 H420 V314 H612 V260" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
-              <path id="wireEcho" d="M676 260 V330 H448 V285 H295" fill="none" stroke="#047857" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
+              <path id="wireTrig" d="M295 235 H420 V314 H612 V260" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
+              <path id="wireEcho" d="M676 260 V330 H448 V285 H295" fill="none" stroke="#db2777" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
               <path id="wireBuzz" d="M295 360 H480 V434 H596" fill="none" stroke="#dc2626" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
               <path id="wireGnd1" d="M295 415 H420 V548 H740 V260" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
               <path id="wireGnd2" d="M688 434 H740" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-              <rect id="lblWire" x="190" y="22" width="480" height="44" rx="12" fill="#ffffff" stroke="#d5dee8"/>
+              <rect id="lblWire" x="190" y="22" width="480" height="44" rx="12" fill="#ffffff" stroke="#e5d6ea"/>
               <text id="lblWireTxt" x="430" y="51" fill="#0f172a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle" direction="rtl">نظرة عامة على توصيل الدائرة</text>
             </svg>
           </div>
@@ -762,11 +772,11 @@ distance = duration * 0.0343 / 2.0;</span>
                 <text x="16" y="50" fill="#64748b" font-family="JetBrains Mono" font-size="14" font-weight="700">5V</text>
                 <text x="16" y="145" fill="#64748b" font-family="JetBrains Mono" font-size="14" font-weight="700">0V</text>
                 <path d="M55 140 H185 V45 H485 V140 H705" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linejoin="round"/>
-                <path id="trigWave" d="M55 140 H185 V45 H485 V140 H705" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" class="draw-line on"/>
+                <path id="trigWave" d="M55 140 H185 V45 H485 V140 H705" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-linejoin="round" class="draw-line on"/>
                 <circle id="trigPulseDot" cx="55" cy="140" r="10" fill="#dc2626" opacity="0"/>
                 <text x="120" y="172" fill="#475569" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LOW • 2 µs</text>
-                <rect x="275" y="12" width="120" height="26" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
-                <text x="335" y="30" fill="#1e3a8a" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="middle">HIGH • 10 µs</text>
+                <rect x="275" y="12" width="120" height="26" rx="8" fill="#bae6fd" stroke="#0284c7"/>
+                <text x="335" y="30" fill="#0369a1" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="middle">HIGH • 10 µs</text>
                 <text x="595" y="172" fill="#475569" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LOW → يطلق الموجة!</text>
               </svg>
             </div>
@@ -787,10 +797,10 @@ distance = duration * 0.0343 / 2.0;</span>
             </div>
             <div class="card white" style="padding:14px 20px;">
               <svg viewBox="0 0 600 90" style="width:100%;height:auto;">
-                <rect x="16" y="18" width="90" height="54" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
-                <text x="61" y="51" fill="#1e3a8a" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">TX (T)</text>
+                <rect x="16" y="18" width="90" height="54" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="61" y="51" fill="#0369a1" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">TX (T)</text>
                 <g id="trigBurst" transform="translate(118,45)" opacity="0.25">
-                  <path d="M0 0 C6 -26,12 -26,18 0 C24 26,30 26,36 0 C42 -26,48 -26,54 0 C60 26,66 26,72 0 C78 -26,84 -26,90 0 C96 26,102 26,108 0 C114 -26,120 -26,126 0 C132 26,138 26,144 0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M0 0 C6 -26,12 -26,18 0 C24 26,30 26,36 0 C42 -26,48 -26,54 0 C60 26,66 26,72 0 C78 -26,84 -26,90 0 C96 26,102 26,108 0 C114 -26,120 -26,126 0 C132 26,138 26,144 0" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
                 </g>
                 <text x="415" y="42" fill="#0f172a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle">8 نبضات 40 kHz (200 µs)</text>
                 <text x="415" y="66" fill="#64748b" font-family="JetBrains Mono" font-size="13" text-anchor="middle">1 cycle = 1 / 40,000 s = 25 µs</text>
@@ -851,9 +861,9 @@ distance = duration * 0.0343 / 2.0;</span>
               </div>
               <svg viewBox="0 0 740 215" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1px solid var(--line);">
                 <!-- CH1: TRIG -->
-                <text x="14" y="40" fill="#1d4ed8" font-family="JetBrains Mono" font-size="13" font-weight="700">TRIG</text>
-                <path d="M70 50 H110 V20 H150 V50 H710" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
-                <text x="130" y="14" fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10µs</text>
+                <text x="14" y="40" fill="#0284c7" font-family="JetBrains Mono" font-size="13" font-weight="700">TRIG</text>
+                <path d="M70 50 H110 V20 H150 V50 H710" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+                <text x="130" y="14" fill="#0284c7" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10µs</text>
 
                 <!-- CH2: 40kHz Burst -->
                 <text x="14" y="100" fill="#b45309" font-family="JetBrains Mono" font-size="13" font-weight="700">40kHz</text>
@@ -863,10 +873,10 @@ distance = duration * 0.0343 / 2.0;</span>
                 <text x="208" y="130" fill="#b45309" font-family="JetBrains Mono" font-size="11" text-anchor="middle">8 pulses</text>
 
                 <!-- CH3: ECHO -->
-                <text x="14" y="170" fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700">ECHO</text>
-                <path id="echoScopePath" d="M70 182 H265 V146 H560 V182 H710" fill="none" stroke="#047857" stroke-width="4.5" stroke-linejoin="round"/>
-                <rect id="echoMeasureBox" x="265" y="140" width="295" height="48" fill="rgba(4,120,87,0.08)" stroke="#047857" stroke-dasharray="5 4"/>
-                <text id="echoScopeLbl" x="412" y="204" fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">duration = pulseIn() بيقيس العرض ده</text>
+                <text x="14" y="170" fill="#db2777" font-family="JetBrains Mono" font-size="13" font-weight="700">ECHO</text>
+                <path id="echoScopePath" d="M70 182 H265 V146 H560 V182 H710" fill="none" stroke="#db2777" stroke-width="4.5" stroke-linejoin="round"/>
+                <rect id="echoMeasureBox" x="265" y="140" width="295" height="48" fill="rgba(219,39,119,0.08)" stroke="#db2777" stroke-dasharray="5 4"/>
+                <text id="echoScopeLbl" x="412" y="204" fill="#db2777" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">duration = pulseIn() بيقيس العرض ده</text>
               </svg>
             </div>
           </div>
@@ -952,19 +962,19 @@ distance = duration * 0.0343 / 2.0;</span>
           <!-- Round trip visual -->
           <div class="card white st" style="--d:.14s;padding:14px 26px;">
             <svg viewBox="0 0 1560 142" style="width:100%;height:auto;">
-              <rect x="40" y="28" width="140" height="84" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
-              <text x="110" y="66" fill="#1e3a8a" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">HC-SR04</text>
+              <rect x="40" y="28" width="140" height="84" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+              <text x="110" y="66" fill="#0369a1" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">HC-SR04</text>
               <text x="110" y="90" fill="#64748b" font-family="Cairo" font-size="15" font-weight="700" text-anchor="middle">الحساس</text>
               <rect id="calcObj" x="520" y="20" width="44" height="102" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
               <text id="calcObjLbl" x="542" y="138" fill="#991b1b" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">20.0 cm</text>
-              <line id="goLine" x1="186" y1="48" x2="512" y2="48" stroke="#1d4ed8" stroke-width="5" class="wire-flow"/>
-              <text id="goTxt" x="349" y="36" fill="#1d4ed8" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">رايح (distance) →</text>
-              <line id="retLine" x1="512" y1="92" x2="186" y2="92" stroke="#047857" stroke-width="5" class="wire-flow"/>
-              <text id="retTxt" x="349" y="122" fill="#047857" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">← راجع (distance)</text>
-              <rect x="1220" y="16" width="310" height="108" rx="14" fill="#f4f7fb" stroke="#d5dee8"/>
+              <line id="goLine" x1="186" y1="48" x2="512" y2="48" stroke="#0ea5e9" stroke-width="5" class="wire-flow"/>
+              <text id="goTxt" x="349" y="36" fill="#0284c7" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">رايح (distance) →</text>
+              <line id="retLine" x1="512" y1="92" x2="186" y2="92" stroke="#db2777" stroke-width="5" class="wire-flow"/>
+              <text id="retTxt" x="349" y="122" fill="#db2777" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">← راجع (distance)</text>
+              <rect x="1220" y="16" width="310" height="108" rx="14" fill="#fdf5fa" stroke="#e5d6ea"/>
               <text x="1375" y="48" fill="#0f172a" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">المسافة الكلية (ذهاب + عودة)</text>
-              <text id="calcTotalTxt" x="1375" y="78" fill="#1d4ed8" font-family="JetBrains Mono" font-size="22" font-weight="700" text-anchor="middle">40.00 cm</text>
-              <text id="calcOneWayTxt" x="1375" y="106" fill="#047857" font-family="JetBrains Mono" font-size="17" font-weight="700" text-anchor="middle">÷ 2 = 20.00 cm</text>
+              <text id="calcTotalTxt" x="1375" y="78" fill="#0284c7" font-family="JetBrains Mono" font-size="22" font-weight="700" text-anchor="middle">40.00 cm</text>
+              <text id="calcOneWayTxt" x="1375" y="106" fill="#db2777" font-family="JetBrains Mono" font-size="17" font-weight="700" text-anchor="middle">÷ 2 = 20.00 cm</text>
             </svg>
           </div>
 
@@ -1196,21 +1206,21 @@ distance = duration * 0.0343 / 2.0;</span>
                   <line id="simSafeLine" x1="316" y1="18" x2="316" y2="162" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/>
                   <rect id="simSafeZone" x="175" y="18" width="141" height="144" fill="rgba(220,38,38,0.05)"/>
                   <text id="simSafeTxt" x="316" y="14" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">SAFE=20</text>
-                  <rect x="18" y="34" width="96" height="120" rx="12" fill="#0f766e" stroke="#115e59" stroke-width="3"/>
-                  <text x="66" y="58" fill="#5eead4" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">UNO</text>
+                  <rect x="18" y="34" width="96" height="120" rx="12" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+                  <text x="66" y="58" fill="#bae6fd" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">UNO</text>
                   <circle id="ledTrig" cx="42" cy="84" r="7" fill="#1e293b" stroke="#93c5fd" stroke-width="2"/>
                   <text x="56" y="88" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D7</text>
                   <circle id="ledEcho" cx="42" cy="108" r="7" fill="#1e293b" stroke="#6ee7b7" stroke-width="2"/>
                   <text x="56" y="112" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D6</text>
                   <circle id="ledBuzz" cx="42" cy="132" r="7" fill="#1e293b" stroke="#fca5a5" stroke-width="2"/>
                   <text x="56" y="136" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D8</text>
-                  <rect x="128" y="46" width="47" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <rect x="128" y="46" width="47" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
                   <circle cx="151" cy="74" r="13" fill="#1e293b"/>
-                  <text x="151" y="78" fill="#60a5fa" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">T</text>
+                  <text x="151" y="78" fill="#7dd3fc" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">T</text>
                   <circle cx="151" cy="116" r="13" fill="#1e293b"/>
-                  <text x="151" y="120" fill="#34d399" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">R</text>
-                  <circle id="simWaveTx" cx="180" cy="74" r="7" fill="#1d4ed8" opacity="0"/>
-                  <circle id="simWaveRx" cx="180" cy="116" r="7" fill="#047857" opacity="0"/>
+                  <text x="151" y="120" fill="#f9a8d4" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">R</text>
+                  <circle id="simWaveTx" cx="180" cy="74" r="7" fill="#0284c7" opacity="0"/>
+                  <circle id="simWaveRx" cx="180" cy="116" r="7" fill="#db2777" opacity="0"/>
                   <g id="simObstacle">
                     <rect x="420" y="28" width="38" height="128" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
                     <text x="439" y="96" fill="#991b1b" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 439 96)">OBJECT</text>
@@ -1322,18 +1332,18 @@ distance = duration * 0.0343 / 2.0;</span>
                 <h4 style="font-size:21px;color:#991b1b;">✕ باستخدام delay(100) (Blocking)</h4>
                 <p style="font-size:18px;color:#7f1d1d;margin-top:4px;">المعالج <b>بيقف متجمد تماماً</b> طول الـ 100ms — لا يقرأ زرار ولا يشغل شاشة ولا يرد على بلوتوث!</p>
                 <div class="block-timeline">
-                  <div class="bt-seg" style="width:14%;background:#1d4ed8;">READ</div>
+                  <div class="bt-seg" style="width:14%;background:#0ea5e9;">READ</div>
                   <div class="bt-seg" style="width:86%;background:#dc2626;">FROZEN — delay(100)</div>
                 </div>
               </div>
               <div style="background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:16px;padding:16px 20px;">
-                <h4 style="font-size:21px;color:#065f46;">✓ باستخدام millis() (Non-blocking)</h4>
-                <p style="font-size:18px;color:#064e3b;margin-top:4px;">بتبص في الساعة كل لفة: «عدّى 100ms؟ لو لأ، نفذ باقي المهام (زرار / شاشة / موتور)!»</p>
+                <h4 style="font-size:21px;color:#be185d;">✓ باستخدام millis() (Non-blocking)</h4>
+                <p style="font-size:18px;color:#831843;margin-top:4px;">بتبص في الساعة كل لفة: «عدّى 100ms؟ لو لأ، نفذ باقي المهام (زرار / شاشة / موتور)!»</p>
                 <div class="block-timeline">
-                  <div class="bt-seg" style="width:14%;background:#047857;">READ</div>
-                  <div class="bt-seg" style="width:28%;background:#1d4ed8;">BTN</div>
+                  <div class="bt-seg" style="width:14%;background:#db2777;">READ</div>
+                  <div class="bt-seg" style="width:28%;background:#0ea5e9;">BTN</div>
                   <div class="bt-seg" style="width:28%;background:#d97706;">LCD</div>
-                  <div class="bt-seg" style="width:30%;background:#0f766e;">MOTOR</div>
+                  <div class="bt-seg" style="width:30%;background:#f472b6;">MOTOR</div>
                 </div>
               </div>
             </div>
@@ -1439,9 +1449,9 @@ distance = duration * 0.0343 / 2.0;</span>
             <div class="card accent" style="display:flex;flex-direction:column;gap:14px;">
               <div class="card-h"><h3>الحل الصح ✓</h3><span class="badge">✓ FIXED</span></div>
               <div class="code-win" style="box-shadow:none;">
-                <div class="code-body" id="bugGoodCode" style="font-size:21px;padding:18px 22px;color:#065f46;background:#f0fdf4;white-space:pre;"></div>
+                <div class="code-body" id="bugGoodCode" style="font-size:21px;padding:18px 22px;color:#be185d;background:#f0fdf4;white-space:pre;"></div>
               </div>
-              <p id="bugFixText" style="font-size:22px;color:#064e3b;"></p>
+              <p id="bugFixText" style="font-size:22px;color:#831843;"></p>
             </div>
           </div>
           <div class="egy-tip amber st" style="--d:.22s;padding:16px 24px;font-size:20px;">
@@ -1546,6 +1556,17 @@ distance = duration * 0.0343 / 2.0;</span>
               <span class="tip-ic">🏆</span>
               <span>لو جبت <b>8/10 أو أكتر</b>، أنت رسمياً فاهم الموضوع من الصفر للاحتراف!</span>
             </div>
+
+            <div class="author-card">
+              <div class="author-card-main">
+                <span class="author-avatar lg" aria-hidden="true">م</span>
+                <div>
+                  <div class="author-card-label">إعداد وتصميم العرض التفاعلي</div>
+                  <div class="author-card-name">مريم مهدي <span class="en author-card-en">Maryam Mahdi</span></div>
+                </div>
+              </div>
+              <a class="author-card-link" href="https://github.com/maryammahdi30/Micro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
           </div>
         </div>
 
@@ -1565,9 +1586,14 @@ distance = duration * 0.0343 / 2.0;</span>
   <span class="hud-counter" id="hudCounter">01 / 18</span>
   <button class="hud-btn primary" onclick="Deck.next()" title="التالي (→ أو Space)">التالي ▶</button>
   <span class="hud-sep"></span>
-  <button class="hud-btn" onclick="toggleOverview()" title="كل الشرائح (M)">📑 الشرائح</button>
-  <button class="hud-btn" id="hudNotesBtn" onclick="toggleTeachPanel()" title="ملخص المذاكرة (P)">📖 ملخص</button>
+  <button class="hud-btn" onclick="toggleOverview()" title="كل الشرائح (M)">📑 <span class="hud-lbl">الشرائح</span></button>
+  <button class="hud-btn" id="hudNotesBtn" onclick="toggleTeachPanel()" title="ملخص المذاكرة (P)">📖 <span class="hud-lbl">ملخص</span></button>
   <button class="hud-btn" id="hudFullBtn" onclick="toggleFullscreen()" title="ملء الشاشة (F)">⛶</button>
+  <span class="hud-sep hud-author-sep"></span>
+  <button class="hud-author" type="button" onclick="showToast('إعداد وتصميم: مريم مهدي ✨')" title="إعداد وتصميم: مريم مهدي">
+    <span class="hud-author-dot" aria-hidden="true">م</span>
+    <span>مريم مهدي</span>
+  </button>
 </nav>
 
 <!-- ===== STUDY NOTES SIDE PANEL (P) ===== -->
@@ -1576,8 +1602,9 @@ distance = duration * 0.0343 / 2.0;</span>
     <div>
       <div class="tp-kicker" id="tpKicker">STUDY NOTES • SLIDE 01</div>
       <div class="tp-title" id="tpTitle">ملخص الشريحة</div>
+      <div class="tp-author">إعداد وتصميم: مريم مهدي</div>
     </div>
-    <button class="tp-close" onclick="toggleTeachPanel(false)">✕</button>
+    <button class="tp-close" onclick="toggleTeachPanel(false)" aria-label="إغلاق">✕</button>
   </div>
   <div class="tp-body">
     <div class="tp-sec">
@@ -1603,8 +1630,11 @@ distance = duration * 0.0343 / 2.0;</span>
 <div id="overviewModal" onclick="if(event.target===this) toggleOverview(false)">
   <div class="ov-box">
     <div class="ov-head">
-      <h3>📑 خريطة الشرح الكاملة — 18 شريحة (من الصفر للاحتراف)</h3>
-      <button class="tp-close" onclick="toggleOverview(false)">✕</button>
+      <div>
+        <h3>📑 خريطة الشرح الكاملة — 18 شريحة (من الصفر للاحتراف)</h3>
+        <div class="ov-sub">إعداد وتصميم: مريم مهدي • اضغط على أي شريحة للانتقال الفوري</div>
+      </div>
+      <button class="tp-close" onclick="toggleOverview(false)" aria-label="إغلاق">✕</button>
     </div>
     <div class="ov-grid" id="ovGrid"></div>
   </div>
