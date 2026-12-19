@@ -1,0 +1,67 @@
+name: Deploy to ms.trimlink.store (FTP)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ftp-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FTP secrets
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+            DIR="${FTP_SERVER_DIR:-/}"
+            case "$DIR" in
+              */) ;;
+              *) DIR="${DIR}/" ;;
+            esac
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### FTP Deploy skipped — secrets not configured yet"
+              echo ""
+              echo "Add these secrets in **Settings → Secrets and variables → Actions** to auto-deploy to \`ms.trimlink.store\`:"
+              echo "- \`FTP_SERVER\` (e.g. \`ftp.trimlink.store\` or \`68.65.123.244\`)"
+              echo "- \`FTP_USERNAME\` (cPanel FTP username)"
+              echo "- \`FTP_PASSWORD\` (cPanel FTP password)"
+              echo "- \`FTP_SERVER_DIR\` *(optional, defaults to \`/\`)*"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Prepare static site files
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js .htaccess dist/
+
+      - name: Sync files to ms.trimlink.store
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ steps.check.outputs.server_dir }}
+          local-dir: ./dist/
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
