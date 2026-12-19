@@ -1,0 +1,1617 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الصفر للاحتراف | شرح تفاعلي لنظام HC-SR04 والإنذار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="viewport">
+  <div class="canvas" id="canvas">
+    <div class="stage-progress"><div class="stage-progress-fill" id="progressFill"></div></div>
+
+    <!-- ==================== SLIDE 01: HERO + ROADMAP ==================== -->
+    <div class="pagewrap on" id="pw1">
+      <section class="slide" data-slide="1">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <div class="bg-code">
+          <span style="left:60px;top:90px;">#define TRIG 7
+#define ECHO 6
+#define BUZZER 8</span>
+          <span style="right:110px;top:140px;animation-delay:-8s;">duration = pulseIn(ECHO, HIGH, 30000UL);
+distance = duration * 0.0343 / 2.0;</span>
+          <span style="left:120px;bottom:140px;animation-delay:-15s;">if (distance &lt; SAFE_DISTANCE) {
+  digitalWrite(BUZZER, HIGH);
+}</span>
+        </div>
+
+        <div id="bootOverlay">
+          <div class="boot-term" id="bootTerm"></div>
+          <div class="boot-skip" id="bootSkip">اضغط <span class="ic">Space</span> أو كليك عشان تدخل على طول ←</div>
+        </div>
+
+        <div class="hero-wrap">
+          <div class="hero-copy">
+            <div class="hero-tag st" style="--d:.05s;">ZERO TO PRO • ARDUINO UNO • HC-SR04</div>
+            <h1 class="hero-title st" style="--d:.14s;">نظام إنذار المسافة<br><span>من الصفر للاحتراف</span></h1>
+            <p class="hero-sub st" style="--d:.22s;">كورس تفاعلي مصغّر باللهجة المصرية — 18 شريحة بالأنيميشن والفيزياء والمحاكي والترقيات العملية</p>
+            <div class="hero-chips st" style="--d:.30s;">
+              <div class="hero-chip"><span class="dot-c"></span><span class="en">Physics &amp; Wiring</span></div>
+              <div class="hero-chip"><span class="dot-c blue"></span><span class="en">Line-by-Line Code</span></div>
+              <div class="hero-chip"><span class="dot-c red"></span><span class="en">Pro Upgrades &amp; Quiz</span></div>
+            </div>
+            <div class="st" style="display:flex;gap:14px;align-items:center;--d:.38s;">
+              <button class="btn" style="font-size:24px;padding:15px 30px;" onclick="Deck.next()">ابدأ من الصفر ←</button>
+              <button class="btn soft" style="font-size:21px;padding:15px 24px;" onclick="Deck.goto(12,0)">المحاكي لايف</button>
+              <button class="btn ghost" style="font-size:21px;padding:15px 22px;" onclick="toggleOverview(true)">خريطة الـ 18 شريحة</button>
+            </div>
+            <div class="roadmap-row st" style="--d:.46s;">
+              <button class="rm-pill" onclick="Deck.goto(1,0)"><div class="rm-k">01 • ZERO</div><div class="rm-t">الأساسيات والفيزياء</div></button>
+              <button class="rm-pill" onclick="Deck.goto(5,0)"><div class="rm-k" style="color:var(--blue);">02 • CORE</div><div class="rm-t">الكود سطر بسطر</div></button>
+              <button class="rm-pill" onclick="Deck.goto(12,0)"><div class="rm-k" style="color:var(--amber);">03 • PRO</div><div class="rm-t">المحاكي والاحتراف</div></button>
+              <button class="rm-pill" onclick="Deck.goto(16,0)"><div class="rm-k" style="color:var(--red);">04 • MASTER</div><div class="rm-t">تتبع الكود والاختبار</div></button>
+            </div>
+          </div>
+
+          <div class="hero-visual st" style="--d:.20s;">
+            <div style="display:flex;justify-content:space-between;align-items:center;direction:ltr;">
+              <span class="badge">LIVE PREVIEW</span>
+              <span class="mono" style="font-size:17px;color:var(--muted);">distance &lt; 20 cm → ALARM</span>
+            </div>
+            <svg viewBox="0 0 680 410" style="width:100%;height:auto;border-radius:18px;background:#fff;border:1px solid var(--line);">
+              <defs>
+                <pattern id="sg1" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="680" height="410" fill="url(#sg1)"/>
+              <rect x="34" y="125" width="150" height="190" rx="14" fill="#0f766e" stroke="#115e59" stroke-width="3"/>
+              <rect x="52" y="145" width="114" height="28" rx="6" fill="#042f2e"/>
+              <text x="109" y="164" fill="#5eead4" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
+              <rect x="66" y="200" width="86" height="58" rx="4" fill="#1e293b"/>
+              <text x="109" y="233" fill="#cbd5e1" font-family="JetBrains Mono" font-size="11" text-anchor="middle">ATmega328P</text>
+              <text x="172" y="281" fill="#ccfbf1" font-family="JetBrains Mono" font-size="11" text-anchor="end">D7  D6  D8</text>
+              <path d="M184 180 H238 V165 H272" fill="none" stroke="#1d4ed8" stroke-width="4" class="wire-flow"/>
+              <path d="M184 210 H238 V225 H272" fill="none" stroke="#047857" stroke-width="4" class="wire-flow"/>
+              <path d="M184 290 H250 V345 H300" fill="none" stroke="#dc2626" stroke-width="4" class="wire-flow"/>
+              <rect x="272" y="135" width="90" height="120" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+              <circle cx="317" cy="170" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+              <circle cx="317" cy="170" r="14" fill="#1e293b"/>
+              <text x="317" y="174" fill="#60a5fa" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">T</text>
+              <circle cx="317" cy="223" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+              <circle cx="317" cy="223" r="14" fill="#1e293b"/>
+              <text x="317" y="227" fill="#34d399" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">R</text>
+              <text x="317" y="123" fill="#1e3a8a" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">HC-SR04</text>
+              <path class="wave-ring" d="M368 148 Q384 170 368 192" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+              <path class="wave-ring d2" d="M368 140 Q392 170 368 200" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="wave-ring d3" d="M368 132 Q400 170 368 208" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+              <path class="wave-echo" d="M565 201 Q548 223 565 245" fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+              <path class="wave-echo d2" d="M565 193 Q540 223 565 253" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+              <rect x="576" y="105" width="46" height="190" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+              <text x="599" y="205" fill="#991b1b" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 599 205)">OBJECT</text>
+              <line x1="368" y1="85" x2="570" y2="85" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="424" y="67" width="94" height="32" rx="8" fill="#ffffff" stroke="#d5dee8"/>
+              <text x="471" y="88" fill="#0f172a" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="middle">14.2 cm</text>
+              <g transform="translate(328,345)">
+                <circle class="buzzer-pulse" r="28" fill="none" stroke="#dc2626" stroke-width="3"/>
+                <circle class="buzzer-pulse d2" r="28" fill="none" stroke="#dc2626" stroke-width="2"/>
+                <g class="buzz-shake">
+                  <circle r="24" fill="#111827" stroke="#dc2626" stroke-width="3"/>
+                  <circle r="7" fill="#dc2626"/>
+                </g>
+              </g>
+              <text x="372" y="341" fill="#dc2626" font-family="JetBrains Mono" font-size="14" font-weight="700">BUZZER ON!</text>
+              <text x="372" y="361" fill="#64748b" font-family="JetBrains Mono" font-size="12">PIN 8 = HIGH</text>
+            </svg>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <div class="metric-pill"><div class="mk">SLIDES</div><div class="mv" style="color:var(--accent);">18</div></div>
+              <div class="metric-pill"><div class="mk">QUIZ</div><div class="mv" style="color:var(--blue);">10 Qs</div></div>
+              <div class="metric-pill"><div class="mk">LEVEL</div><div class="mv" style="color:var(--red);">0 → PRO</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="1"></div>
+          <div style="font-size:18px;color:var(--muted);font-family:var(--ar);direction:rtl;unicode-bidi:isolate;">استخدم <span class="ic">←</span> <span class="ic">→</span> أو <span class="ic">Space</span> للتنقل • <span class="ic">P</span> لملخص المذاكرة</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 02: ARDUINO BASICS FROM ZERO ==================== -->
+    <div class="pagewrap" id="pw2">
+      <section class="slide" data-slide="2">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">MODULE 01 • ZERO TO BASICS</div>
+              <span class="lvl-badge">LEVEL 1 • ZERO</span>
+            </div>
+            <h2 class="slide-title">أساسيات الأردوينو <span class="a">من الصفر خالص</span></h2>
+            <p class="slide-sub">لو أول مرة تشوف كود أردوينو — دي الـ 3 مفاهيم اللي هتخليك تفهم كل حاجة بسهولة!</p>
+          </div>
+          <div class="slide-num"><b>02</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-2" style="align-items:stretch;">
+          <div class="col-stack st" style="--d:.08s;gap:18px;">
+            <div class="card white beat-item" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h">
+                <h3>1) يعني إيه <span class="ic blue">HIGH</span> و <span class="ic">LOW</span>؟</h3>
+                <span class="badge blue" id="s2VoltBadge">0V • LOW</span>
+              </div>
+              <p style="margin-bottom:14px;">رجل الأردوينو (Pin) ما بتفهمش غير حالتين كهربا بس: يا <b>مقفولة (0V)</b> يا <b>مفتوحة (5V)</b>!</p>
+              <div class="volt-bar"><div class="volt-fill" id="s2VoltFill"></div></div>
+              <div class="sig-toggle" style="margin-top:14px;">
+                <button class="btn blue" id="s2HighBtn" style="font-size:17px;padding:9px 18px;" onclick="event.stopPropagation();setS2Signal(true)">خلي البن HIGH (5V)</button>
+                <button class="btn ghost" id="s2LowBtn" style="font-size:17px;padding:9px 18px;" onclick="event.stopPropagation();setS2Signal(false)">خلي البن LOW (0V)</button>
+                <span id="s2PinState" style="font-size:19px;font-weight:700;color:var(--muted);">← لمبة/بازر: مطفي</span>
+              </div>
+            </div>
+
+            <div class="card beat-item" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h">
+                <h3>2) إيه الفرق بين <span class="ic blue">OUTPUT</span> و <span class="ic">INPUT</span>؟</h3>
+                <span class="badge">PIN DIRECTION</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;">
+                <div style="background:#fff;border:1px solid var(--blue-line);border-radius:14px;padding:14px;">
+                  <div class="mono" style="font-size:18px;font-weight:700;color:var(--blue);direction:ltr;text-align:center;">OUTPUT →</div>
+                  <p style="font-size:18px;text-align:center;margin-top:6px;">الأردوينو هو اللي <b>بيطلّع كهربا</b> يتحكم في حاجة زي <b>TRIG</b> أو <b>BUZZER</b> أو لمبة.</p>
+                </div>
+                <div style="background:#fff;border:1px solid var(--accent-line);border-radius:14px;padding:14px;">
+                  <div class="mono" style="font-size:18px;font-weight:700;color:var(--accent);direction:ltr;text-align:center;">← INPUT</div>
+                  <p style="font-size:18px;text-align:center;margin-top:6px;">الأردوينو هو اللي <b>بيقيس الكهربا</b> اللي جاية من بره زي <b>ECHO</b> أو زرار.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="egy-tip">
+              <span class="tip-ic">🧠</span>
+              <span><b>تشبيه مصري سهل:</b> الـ <span class="ic blue">OUTPUT</span> زي لسانك (بيتكلم/يدي أمر)، والـ <span class="ic">INPUT</span> زي ودنك (بتسمع/تستقبل إشارة)!</span>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;gap:18px;">
+            <div class="card white beat-item amber" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h">
+                <h3>3) سلّم الزمن: قد إيه هو الميكروثانية؟</h3>
+                <span class="badge amber">TIME UNITS</span>
+              </div>
+              <p style="margin-bottom:14px;">عشان الصوت سريع جداً، الملي ثانية تقيلة أوي عليه — عشان كده الحساس بيستخدم <b>الميكروثانية (µs)</b>!</p>
+              <div class="time-ladder">
+                <div class="tl-card">
+                  <div class="tl-u">1 s</div>
+                  <div class="tl-n">ثانية كاملة</div>
+                  <div class="tl-e">رمشة عين = 0.3 ثانية</div>
+                </div>
+                <div class="tl-card" style="border-color:var(--blue-line);background:var(--blue-soft);">
+                  <div class="tl-u" style="color:var(--blue);">1,000 ms</div>
+                  <div class="tl-n">ملي ثانية</div>
+                  <div class="tl-e"><code>delay(100)</code> = عشر ثانية</div>
+                </div>
+                <div class="tl-card" style="border-color:var(--amber-line);background:var(--amber-soft);">
+                  <div class="tl-u" style="color:var(--amber);">1,000,000 µs</div>
+                  <div class="tl-n">ميكروثانية</div>
+                  <div class="tl-e">نبضتنا <code>10 µs</code> فقط!</div>
+                </div>
+              </div>
+              <div style="margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:18.5px;color:var(--ink);">
+                يعني <b>1 ملي ثانية = 1000 ميكروثانية</b>! فلو استخدمت <span class="ic red">delay(10)</span> بدل <span class="ic amber">delayMicroseconds(10)</span> إنت كده استنيت <b>ألف ضعف الوقت الصح!</b>
+              </div>
+            </div>
+
+            <div class="card white">
+              <div class="card-h">
+                <h3>إزاي عقل الأردوينو بيشغّل البرنامج؟</h3>
+                <span class="badge">EXECUTION FLOW</span>
+              </div>
+              <svg viewBox="0 0 760 170" style="width:100%;height:auto;">
+                <rect x="20" y="45" width="170" height="80" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+                <text x="105" y="78" fill="#1e3a8a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle">تشغيل البوردة</text>
+                <text x="105" y="106" fill="#475569" font-family="JetBrains Mono" font-size="14" text-anchor="middle">Power / Reset</text>
+
+                <line x1="192" y1="85" x2="255" y2="85" stroke="#1d4ed8" stroke-width="4" class="wire-flow"/>
+
+                <rect x="255" y="45" width="190" height="80" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="3"/>
+                <text x="350" y="78" fill="#065f46" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">setup()</text>
+                <text x="350" y="106" fill="#047857" font-family="Cairo" font-size="16" font-weight="700" text-anchor="middle">مرة واحدة فقط</text>
+
+                <line x1="447" y1="85" x2="510" y2="85" stroke="#047857" stroke-width="4" class="wire-flow"/>
+
+                <rect x="510" y="45" width="210" height="80" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                <text x="615" y="78" fill="#92400e" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">loop()</text>
+                <text x="615" y="106" fill="#b45309" font-family="Cairo" font-size="16" font-weight="700" text-anchor="middle">تلف للأبد ↻</text>
+
+                <path d="M615 43 C615 10, 745 10, 745 85 C745 155, 615 155, 615 127" fill="none" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7 5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="2"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">HIGH = 5V • LOW = 0V • 1 ms = 1000 µs</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 03: ULTRASONIC PHYSICS & HC-SR04 ANATOMY ==================== -->
+    <div class="pagewrap" id="pw3">
+      <section class="slide" data-slide="3">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">MODULE 02 • ULTRASONIC PHYSICS</div>
+              <span class="lvl-badge">LEVEL 1 • ZERO</span>
+            </div>
+            <h2 class="slide-title">سر <span class="b">HC-SR04</span>: إزاي بيشوف بالصوت؟</h2>
+            <p class="slide-sub">زي الخفاش والدولفين! بيبعت صوت فوق سمعي، يسمع الصدى، ويحسب بُعد الحيطة</p>
+          </div>
+          <div class="slide-num"><b>03</b> / 18</div>
+        </header>
+
+        <div class="slide-body col-stack" style="top:206px;gap:16px;">
+          <!-- Sound Spectrum -->
+          <div class="card white st" style="--d:.06s;padding:20px 26px;">
+            <div class="card-h" style="margin-bottom:10px;">
+              <h3>طيف الترددات الصوتية — ليه إحنا مش بنسمع صوت الحساس؟</h3>
+              <span class="badge blue">40 kHz ULTRASONIC</span>
+            </div>
+            <div class="spec-bar">
+              <div class="spec-seg" style="background:#f1f5f9;color:#475569;">
+                <b>&lt; 20 Hz</b>
+                <span>تحت سمعي (زلازل / رياح)</span>
+              </div>
+              <div class="spec-seg" style="background:#dbeafe;color:#1e3a8a;border-left:2px solid #fff;border-right:2px solid #fff;">
+                <b>20 Hz – 20 kHz</b>
+                <span>مسموع للإنسان (كلام ومزيكا)</span>
+              </div>
+              <div class="spec-seg" style="background:#047857;color:#fff;">
+                <b>40 kHz ★ HC-SR04</b>
+                <span>فوق سمعي (خفافيش • سونار • حساس المسافة)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 st" style="--d:.14s;height:auto;flex:1;">
+            <!-- Datasheet Specs -->
+            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card-h">
+                <h3>تشريح الحساس ومواصفات الـ Datasheet</h3>
+                <span class="badge">SPECS</span>
+              </div>
+              <div class="spec-grid-4">
+                <div class="spec-mini"><div class="sm-k">VOLTAGE</div><div class="sm-v">5V DC</div></div>
+                <div class="spec-mini"><div class="sm-k">RANGE</div><div class="sm-v">2–400cm</div></div>
+                <div class="spec-mini"><div class="sm-k">ANGLE</div><div class="sm-v">~15°</div></div>
+                <div class="spec-mini"><div class="sm-k">ACCURACY</div><div class="sm-v">±3mm</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
+                <div style="background:#eff6ff;border:1px solid var(--blue-line);border-radius:14px;padding:14px;">
+                  <div class="mono" style="font-weight:700;color:var(--blue);font-size:17px;">T = Transmitter</div>
+                  <p style="font-size:18px;margin-top:4px;">كريستالة بيزو بتهتز بسرعة <b>40,000 مرة في الثانية</b> وتطلق الموجة الصوتية!</p>
+                </div>
+                <div style="background:#ecfdf5;border:1px solid var(--accent-line);border-radius:14px;padding:14px;">
+                  <div class="mono" style="font-weight:700;color:var(--accent);font-size:17px;">R = Receiver</div>
+                  <p style="font-size:18px;margin-top:4px;">ميكروفون فوق صوتي بيستنى الصدى يرجع أول ما يخبط في جسم ويرفع <b>ECHO</b>!</p>
+                </div>
+              </div>
+              <div class="egy-tip amber" style="font-size:18.5px;padding:12px 16px;">
+                <span class="tip-ic">📐</span>
+                <span><b>زاوية القياس ~15°:</b> الحساس بيشوف جوه مخروط عرضه 15 درجة — يعني مش بيقيس نقطة ليزر، لو في عمود على الجنب ممكن يقرأه بالغلط!</span>
+              </div>
+            </div>
+
+            <!-- Interactive Surface Reflection Simulator -->
+            <div class="card white" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-h">
+                <h3>جرّب تأثير نوع السطح على الصدى!</h3>
+                <span class="badge" id="surfBadge">✓ انعكاس ممتاز</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn active-tab" id="surfHard" style="font-size:16px;padding:8px 14px;" onclick="setSurface('hard')">🧱 حيطة / جسم صلب</button>
+                <button class="btn ghost" id="surfAngled" style="font-size:16px;padding:8px 14px;" onclick="setSurface('angled')">📐 سطح مائل</button>
+                <button class="btn ghost" id="surfSoft" style="font-size:16px;padding:8px 14px;" onclick="setSurface('soft')">🧽 قماش / إسفنج</button>
+              </div>
+              <svg viewBox="0 0 640 212" style="width:100%;height:auto;background:#f8fafc;border:1px solid var(--line);border-radius:14px;">
+                <rect x="28" y="42" width="60" height="86" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+                <text x="58" y="90" fill="#1e3a8a" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">T/R</text>
+                <!-- Outgoing wave -->
+                <line x1="92" y1="68" x2="450" y2="68" stroke="#1d4ed8" stroke-width="5" class="wire-flow"/>
+                <!-- Dynamic reflection -->
+                <path id="surfReturnPath" d="M450 100 L92 100" fill="none" stroke="#047857" stroke-width="5" class="wire-flow"/>
+                <!-- Target wall -->
+                <rect id="surfWall" x="458" y="24" width="38" height="122" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                <text id="surfResultTxt" x="320" y="186" fill="#047857" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">الموجة بترجع كاملة ومستقيمة ← قراءة دقيقة جداً!</text>
+              </svg>
+              <p id="surfExplain" style="font-size:19px;">الأجسام الصلبة المستوية زي الحيطة أو الكرتونة أو الإيد بتعكس الصوت بقوة ناحية عين الاستقبال <b>R</b>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="3"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">HC-SR04 Datasheet • 40 kHz • 2–400 cm • ±3 mm</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 04: HARDWARE WIRING ==================== -->
+    <div class="pagewrap" id="pw4">
+      <section class="slide" data-slide="4">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">MODULE 03 • HARDWARE &amp; WIRING</div>
+              <span class="lvl-badge">LEVEL 1 • ZERO</span>
+            </div>
+            <h2 class="slide-title">إزاي الدائرة <span class="b">متوصلة</span>؟</h2>
+            <p class="slide-sub">4 قطع أساسية بس — اضغط «التالي» أو دوس على أي سلك عشان تشوف مسار الإشارة</p>
+          </div>
+          <div class="slide-num"><b>04</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left" style="align-items:center;">
+          <div class="card white st" style="--d:.08s;display:flex;align-items:center;justify-content:center;padding:18px;">
+            <svg viewBox="0 0 860 590" id="wiringSvg" style="width:100%;height:auto;display:block;border-radius:16px;background:#f8fafc;border:1px solid var(--line);">
+              <defs>
+                <pattern id="wg" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="860" height="590" fill="url(#wg)"/>
+              <g>
+                <rect x="60" y="130" width="235" height="325" rx="18" fill="#0f766e" stroke="#115e59" stroke-width="4"/>
+                <rect x="44" y="168" width="36" height="52" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                <rect x="92" y="156" width="170" height="38" rx="8" fill="#042f2e"/>
+                <text x="177" y="181" fill="#5eead4" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">ARDUINO UNO</text>
+                <rect x="86" y="242" width="102" height="82" rx="8" fill="#1e293b"/>
+                <text x="137" y="278" fill="#cbd5e1" font-family="JetBrains Mono" font-size="13" text-anchor="middle">ATmega</text>
+                <text x="137" y="298" fill="#94a3b8" font-family="JetBrains Mono" font-size="12" text-anchor="middle">328P</text>
+                <circle cx="295" cy="185" r="8" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+                <text x="278" y="191" fill="#fef3c7" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">5V</text>
+                <circle cx="295" cy="235" r="8" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
+                <text x="278" y="241" fill="#dbeafe" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D7 (TRIG)</text>
+                <circle cx="295" cy="285" r="8" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                <text x="278" y="291" fill="#d1fae5" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D6 (ECHO)</text>
+                <circle cx="295" cy="360" r="8" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+                <text x="278" y="366" fill="#fee2e2" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">D8 (BUZZ)</text>
+                <circle cx="295" cy="415" r="8" fill="#111827" stroke="#e2e8f0" stroke-width="2"/>
+                <text x="278" y="421" fill="#e2e8f0" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="end">GND</text>
+              </g>
+              <g>
+                <rect x="490" y="70" width="305" height="190" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
+                <text x="642" y="102" fill="#1e3a8a" font-family="JetBrains Mono" font-size="19" font-weight="700" text-anchor="middle">HC-SR04 Ultrasonic</text>
+                <circle cx="578" cy="176" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+                <circle cx="578" cy="176" r="28" fill="#1e293b"/>
+                <text x="578" y="182" fill="#60a5fa" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">T</text>
+                <circle cx="708" cy="176" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+                <circle cx="708" cy="176" r="28" fill="#1e293b"/>
+                <text x="708" y="182" fill="#34d399" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">R</text>
+                <text x="548" y="252" fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">VCC</text>
+                <text x="612" y="252" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">TRIG</text>
+                <text x="676" y="252" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">ECHO</text>
+                <text x="740" y="252" fill="#0f172a" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+              </g>
+              <g>
+                <rect x="520" y="340" width="245" height="175" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+                <text x="642" y="372" fill="#991b1b" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">ACTIVE BUZZER</text>
+                <g id="w2BuzzGroup" transform="translate(642,434)">
+                  <circle class="buzzer-pulse" id="w2BuzzRing" r="36" fill="none" stroke="#dc2626" stroke-width="3" style="opacity:0"/>
+                  <circle r="34" fill="#111827" stroke="#dc2626" stroke-width="3"/>
+                  <circle r="10" fill="#374151"/>
+                  <text x="-46" y="-20" fill="#dc2626" font-family="JetBrains Mono" font-size="22" font-weight="700">+</text>
+                  <text x="38" y="-20" fill="#0f172a" font-family="JetBrains Mono" font-size="22" font-weight="700">-</text>
+                </g>
+              </g>
+              <path id="wirePower" d="M295 185 H390 V298 H548 V260" fill="none" stroke="#d97706" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+              <path id="wireTrig" d="M295 235 H420 V314 H612 V260" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
+              <path id="wireEcho" d="M676 260 V330 H448 V285 H295" fill="none" stroke="#047857" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
+              <path id="wireBuzz" d="M295 360 H480 V434 H596" fill="none" stroke="#dc2626" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="wire-flow"/>
+              <path id="wireGnd1" d="M295 415 H420 V548 H740 V260" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+              <path id="wireGnd2" d="M688 434 H740" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+              <rect id="lblWire" x="190" y="22" width="480" height="44" rx="12" fill="#ffffff" stroke="#d5dee8"/>
+              <text id="lblWireTxt" x="430" y="51" fill="#0f172a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle" direction="rtl">نظرة عامة على توصيل الدائرة</text>
+            </svg>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;">
+            <div class="wire-legend" id="wireLegend">
+              <div class="wire-item beat-item" data-beat="0" onclick="Deck.setBeat(0)">
+                <span class="pin-pill" style="background:var(--bg3);color:var(--ink);">4 قطع</span>
+                <div><h4>المكونات اللي هنستخدمها</h4><p>بوردة <b>Arduino Uno</b> + حساس <b>HC-SR04</b> + صفارة <b>Buzzer</b> + أسلاك توصيل.</p></div>
+              </div>
+              <div class="wire-item beat-item blue" data-beat="1" onclick="Deck.setBeat(1)">
+                <span class="pin-pill" style="background:var(--blue-soft);color:var(--blue);">TRIG → D7</span>
+                <div><h4>خط الإرسال (OUTPUT)</h4><p>الأردوينو يبعت عليه نبضة <span class="ic blue">10µs</span> عشان يقول للعين <b>T</b> تطلق موجة صوتية.</p></div>
+              </div>
+              <div class="wire-item beat-item" data-beat="2" onclick="Deck.setBeat(2)">
+                <span class="pin-pill" style="background:var(--accent-soft);color:var(--accent);">ECHO → D6</span>
+                <div><h4>خط الاستقبال (INPUT)</h4><p>العين <b>R</b> لما تستقبل الصدى تخلي البن ده <span class="ic">HIGH</span> طول مدة ذهاب وعودة الصوت.</p></div>
+              </div>
+              <div class="wire-item beat-item red" data-beat="3" onclick="Deck.setBeat(3)">
+                <span class="pin-pill" style="background:var(--red-soft);color:var(--red);">BUZZ → D8</span>
+                <div><h4>خط الإنذار (OUTPUT)</h4><p>لو الجسم قريب أوي (أقل من 20 سم)، الأردوينو يطلع عليه <span class="ic red">5V / HIGH</span> فيصفر!</p></div>
+              </div>
+              <div class="wire-item beat-item amber" data-beat="4" onclick="Deck.setBeat(4)">
+                <span class="pin-pill" style="background:var(--amber-soft);color:var(--amber);">5V &amp; GND</span>
+                <div><h4>الطاقة والأرضي المشترك</h4><p>الحساس ياخد <b>5V</b> والأرضي <b>GND</b> لازم يكون مشترك بين الأردوينو والحساس والبازر.</p></div>
+              </div>
+            </div>
+            <div class="egy-tip amber" style="padding:12px 16px;font-size:18.5px;line-height:1.45;">
+              <span class="tip-ic">💡</span>
+              <span><b>خد بالك في المعمل:</b> أغلب الوقت الدايرة مش بتشتغل لأن الطالب عكس سلك <span class="ic blue">TRIG</span> مكان <span class="ic">ECHO</span> أو نسي يوصل <span class="ic">GND</span>!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="4"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Common GND is mandatory in every circuit!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 05: BIG PICTURE CODE MAP ==================== -->
+    <div class="pagewrap" id="pw5">
+      <section class="slide" data-slide="5">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">MODULE 04 • BIG PICTURE MAP</div>
+              <span class="lvl-badge">LEVEL 1 • ZERO</span>
+            </div>
+            <h2 class="slide-title">الصورة الكبيرة: الكود متقسم لـ <span class="a">5 بلوكات</span> بس!</h2>
+            <p class="slide-sub">قبل ما نغوص في السطور — دوس على أي بلوك عشان تشوف مكانه في الكود وتفهم الفكرة في 10 ثواني</p>
+          </div>
+          <div class="slide-num"><b>05</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left" style="align-items:stretch;">
+          <div class="code-win st" style="--d:.08s;">
+            <div class="win-bar">
+              <i></i><i></i><i></i>
+              <span class="fname">ultrasonic_alarm.ino — Full Map</span>
+              <span class="wtag" id="bpTag">BLOCK 1 / 5</span>
+            </div>
+            <div class="code-body compact" id="bpCode" style="font-size:16px;line-height:1.42;"></div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;gap:12px;" id="bpList">
+            <div class="bp-block on" data-bp="0" onclick="selectBP(0)">
+              <div class="bp-num">1</div>
+              <div><h4>التعريفات والمتغيرات (1–8)</h4><p>تسمية البنات وحد الأمان وحجز مكان للزمن والمسافة.</p></div>
+            </div>
+            <div class="bp-block blue" data-bp="1" onclick="selectBP(1)">
+              <div class="bp-num" style="background:var(--blue-soft);color:var(--blue);">2</div>
+              <div><h4>التجهيز مرة واحدة — setup() (10–19)</h4><p>فتح الـ Serial، تحديد INPUT/OUTPUT، وتصفير البنات.</p></div>
+            </div>
+            <div class="bp-block blue" data-bp="2" onclick="selectBP(2)">
+              <div class="bp-num" style="background:var(--blue-soft);color:var(--blue);">3</div>
+              <div><h4>إرسال النبضة + قياس الصدى (22–36)</h4><p>Trigger 10µs ← pulseIn(30000UL) ← حماية No Echo.</p></div>
+            </div>
+            <div class="bp-block amber" data-bp="3" onclick="selectBP(3)">
+              <div class="bp-num" style="background:var(--amber-soft);color:var(--amber);">4</div>
+              <div><h4>الحساب + الطباعة (38–42)</h4><p>تحويل الميكروثانية لسنتيمتر وطباعة سطر نضيف على Serial.</p></div>
+            </div>
+            <div class="bp-block red" data-bp="4" onclick="selectBP(4)">
+              <div class="bp-num" style="background:var(--red-soft);color:var(--red);">5</div>
+              <div><h4>قرار الإنذار + الاستراحة (44–52)</h4><p>لو أقل من 20 صفّر، غير كده اسكت، واستنى 100ms وكرر!</p></div>
+            </div>
+            <div class="egy-tip" style="padding:12px 16px;font-size:18.5px;">
+              <span class="tip-ic">🎯</span>
+              <span>لما تفهم أي كود كـ <b>بلوكات منطقية</b> قبل التفاصيل، عمرك ما تتلخبط ولا تحفظه صم!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="5"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Understand the blocks first → then master every line!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 06: DEFINES, VARIABLES & DATA TYPES ==================== -->
+    <div class="pagewrap" id="pw6">
+      <section class="slide" data-slide="6">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 1 – 8 • MEMORY &amp; TYPES</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">التعريفات <span class="a">وأنواع البيانات</span> في الذاكرة</h2>
+            <p class="slide-sub">ليه <span class="ic">#define</span> مفيهوش <span class="ic">;</span>؟ وليه مينفعش نستخدم <span class="ic red">int</span> مع <span class="ic blue">pulseIn</span>؟</p>
+          </div>
+          <div class="slide-num"><b>06</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="col-stack st" style="--d:.08s;gap:16px;">
+            <div class="code-win" style="flex:0 0 auto;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname">ultrasonic_alarm.ino</span>
+                <span class="wtag">LINES 1–8</span>
+              </div>
+              <div class="code-body" style="font-size:24px;line-height:1.78;" id="s3Code">
+                <div class="ln" data-s3="0"><span class="lnum">1</span><span class="tok-pp">#define</span> <span class="tok-fn">TRIG</span> <span class="tok-num">7</span></div>
+                <div class="ln" data-s3="0"><span class="lnum">2</span><span class="tok-pp">#define</span> <span class="tok-fn">ECHO</span> <span class="tok-num">6</span></div>
+                <div class="ln" data-s3="0"><span class="lnum">3</span><span class="tok-pp">#define</span> <span class="tok-fn">BUZZER</span> <span class="tok-num">8</span></div>
+                <div class="ln"><span class="lnum">4</span></div>
+                <div class="ln" data-s3="1"><span class="lnum">5</span><span class="tok-pp">#define</span> <span class="tok-fn">SAFE_DISTANCE</span> <span class="tok-num">20</span></div>
+                <div class="ln"><span class="lnum">6</span></div>
+                <div class="ln" data-s3="2"><span class="lnum">7</span><span class="tok-ty">unsigned long</span> duration;</div>
+                <div class="ln" data-s3="3"><span class="lnum">8</span><span class="tok-ty">float</span> distance;</div>
+              </div>
+            </div>
+
+            <div class="card white" style="padding:16px 20px;">
+              <div class="card-h" style="margin-bottom:8px;">
+                <h3 style="font-size:22px;">مقارنة الذاكرة على Arduino Uno (8-bit AVR)</h3>
+                <span class="badge blue">2 KB SRAM</span>
+              </div>
+              <table class="dt-table">
+                <thead>
+                  <tr><th>النوع</th><th>الحجم</th><th>المدى</th><th>ينفع لـ duration؟</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="warn-row"><td class="mono-cell">int</td><td>2 bytes</td><td class="mono-cell">-32,768 .. 32,767</td><td style="color:var(--red);font-weight:700;">⚠ خطر Overflow!</td></tr>
+                  <tr><td class="mono-cell">unsigned int</td><td>2 bytes</td><td class="mono-cell">0 .. 65,535</td><td style="color:var(--amber);font-weight:700;">محدود لو زاد عن 65ms</td></tr>
+                  <tr class="hi"><td class="mono-cell">unsigned long</td><td>4 bytes</td><td class="mono-cell">0 .. 4.29B</td><td style="color:var(--accent);font-weight:700;">✓ ممتاز (نفس pulseIn)</td></tr>
+                  <tr><td class="mono-cell">float</td><td>4 bytes</td><td class="mono-cell">±3.4e38 (كسور)</td><td style="color:var(--blue);font-weight:700;">✓ لـ distance</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;gap:14px;">
+            <div class="mem-card beat-item" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="mem-info">
+                <h4><span class="ic">#define</span> vs <span class="ic blue">const int</span></h4>
+                <p>الـ <span class="ic">#define</span> ده أمر للمترجم بيبدل الكلمة بالرقم حرفياً قبل الرفع (<b>صفر RAM</b> ومفيش <b>;</b>). في المحترفين بيستخدموا <span class="ic blue">const byte</span> عشان يحدد النوع كمان!</p>
+              </div>
+              <div class="mem-box"><div class="mb-type">MACRO</div><div class="mb-val">7/6/8</div><div class="mb-size">0 bytes RAM</div></div>
+            </div>
+
+            <div class="mem-card beat-item" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="mem-info">
+                <h4>حد الأمان <span class="ic">SAFE_DISTANCE</span></h4>
+                <p>رقم واحد في أول الملف بيحكم سلوك المشروع كله. لو عاوز تخليه 50 سم، تعديل واحد وخلاص.</p>
+              </div>
+              <div class="mem-box"><div class="mb-type">THRESHOLD</div><div class="mb-val" style="color:var(--red);">20 cm</div><div class="mb-size">single source</div></div>
+            </div>
+
+            <div class="mem-card beat-item blue" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="mem-info">
+                <h4><span class="ic blue">unsigned long duration</span></h4>
+                <p>كلمة <b>unsigned</b> = موجب فقط (مفيش زمن بالسالب!). وكلمة <b>long</b> = مساحة ضخمة 4 bytes تكفي حتى <b>71 دقيقة</b> بالميكروثانية!</p>
+              </div>
+              <div class="mem-box"><div class="mb-type">4 BYTES</div><div class="mb-val" style="color:var(--blue);font-size:21px;">≥ 0</div><div class="mb-size">microseconds</div></div>
+            </div>
+
+            <div class="mem-card beat-item amber" data-beat="3" onclick="Deck.setBeat(3)">
+              <div class="mem-info">
+                <h4><span class="ic amber">float distance</span></h4>
+                <p>لو المسافة طلعت <b>14.78 cm</b> وكنت مخزنها في <span class="ic">int</span>، الأردوينو هيرمي الكسر وتبقى <b>14</b>! الـ <span class="ic amber">float</span> بيحافظ على الدقة.</p>
+              </div>
+              <div class="mem-box"><div class="mb-type">4 BYTES</div><div class="mb-val" style="color:var(--amber);">14.78</div><div class="mb-size">decimal</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="6"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Pro Tip: Use const byte for pins on real projects!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 07: SETUP() ==================== -->
+    <div class="pagewrap" id="pw7">
+      <section class="slide" data-slide="7">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 10 – 19 • INITIALIZATION</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">دالة التجهيز <span class="a">setup()</span></h2>
+            <p class="slide-sub">بتشتغل <b>مرة واحدة بس</b> أول ما توصل الكهربا أو تضغط زرار Reset</p>
+          </div>
+          <div class="slide-num"><b>07</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="code-win st" style="--d:.08s;">
+            <div class="win-bar">
+              <i></i><i></i><i></i>
+              <span class="fname">ultrasonic_alarm.ino</span>
+              <span class="wtag">RUNS ONCE</span>
+            </div>
+            <div class="code-body" style="font-size:23px;line-height:1.88;" id="s4Code">
+              <div class="ln"><span class="lnum">10</span><span class="tok-ty">void</span> <span class="tok-fn">setup</span>() {</div>
+              <div class="ln" data-s4="0"><span class="lnum">11</span>  Serial.<span class="tok-fn">begin</span>(<span class="tok-num">9600</span>);</div>
+              <div class="ln"><span class="lnum">12</span></div>
+              <div class="ln" data-s4="1"><span class="lnum">13</span>  <span class="tok-fn">pinMode</span>(TRIG, OUTPUT);</div>
+              <div class="ln" data-s4="1"><span class="lnum">14</span>  <span class="tok-fn">pinMode</span>(ECHO, INPUT);</div>
+              <div class="ln" data-s4="1"><span class="lnum">15</span>  <span class="tok-fn">pinMode</span>(BUZZER, OUTPUT);</div>
+              <div class="ln"><span class="lnum">16</span></div>
+              <div class="ln" data-s4="2"><span class="lnum">17</span>  <span class="tok-fn">digitalWrite</span>(TRIG, LOW);</div>
+              <div class="ln" data-s4="2"><span class="lnum">18</span>  <span class="tok-fn">digitalWrite</span>(BUZZER, LOW);</div>
+              <div class="ln"><span class="lnum">19</span>}</div>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;gap:18px;">
+            <div class="card beat-item" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h">
+                <h3>1) افتح قناة UART مع الكمبيوتر</h3>
+                <span class="badge blue">Serial.begin(9600)</span>
+              </div>
+              <p>الرقم <b>9600</b> اسمه <b>Baud Rate</b> (عدد البتات في الثانية عبر كابل USB). لازم الـ Serial Monitor يكون على نفس الرقم وإلا الكلام يطلع طلاسم زي <code>⸮⸮⸮</code>!</p>
+            </div>
+
+            <div class="card beat-item" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h">
+                <h3>2) حدد اتجاه كل رجل بـ <span class="ic">pinMode()</span></h3>
+                <span class="badge">LINES 13–15</span>
+              </div>
+              <div class="pin-card-row" style="margin-top:12px;">
+                <div class="pin-card">
+                  <div class="pin-circle blue">D7</div>
+                  <div class="mono" style="font-weight:700;font-size:17px;">TRIG</div>
+                  <span class="badge blue">OUTPUT →</span>
+                  <div style="font-size:16.5px;color:var(--muted);">يبعت نبضة</div>
+                </div>
+                <div class="pin-card">
+                  <div class="pin-circle">D6</div>
+                  <div class="mono" style="font-weight:700;font-size:17px;">ECHO</div>
+                  <span class="badge">← INPUT</span>
+                  <div style="font-size:16.5px;color:var(--muted);">يستقبل صدى</div>
+                </div>
+                <div class="pin-card">
+                  <div class="pin-circle red">D8</div>
+                  <div class="mono" style="font-weight:700;font-size:17px;">BUZZER</div>
+                  <span class="badge red">OUTPUT →</span>
+                  <div style="font-size:16.5px;color:var(--muted);">يشغل صفارة</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card beat-item amber" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h">
+                <h3>3) حالة ابتدائية آمنة (Safe Initial State)</h3>
+                <span class="badge amber">LINES 17–18</span>
+              </div>
+              <p>في الهاردوير المحترف دايماً نبدأ بقيم معروفة ومضمونة! تصفير <b>TRIG</b> يمنع قراءة وهمية، وتصفير <b>BUZZER</b> يمنع صفارة مزعجة أول التشغيل.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="7"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Always initialize OUTPUT pins to a known safe state!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 08: TRIGGER PULSE ==================== -->
+    <div class="pagewrap" id="pw8">
+      <section class="slide" data-slide="8">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 22 – 27 • TRIGGER PULSE</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">إزاي بنطلق <span class="b">نبضة الموجة</span>؟</h2>
+            <p class="slide-sub">الـ Trigger ده عامل زي الزرار اللي بيصحّي الحساس ويقوله: «يلا قيس المسافة!»</p>
+          </div>
+          <div class="slide-num"><b>08</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="col-stack st" style="--d:.08s;">
+            <div class="code-win" style="flex:0 0 auto;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname">loop() — Trigger sequence</span>
+                <span class="wtag">LINES 22–27</span>
+              </div>
+              <div class="code-body" style="font-size:23px;line-height:1.82;padding:14px 0;" id="s5Code">
+                <div class="ln"><span class="lnum">21</span><span class="tok-ty">void</span> <span class="tok-fn">loop</span>() {</div>
+                <div class="ln" data-s5="0"><span class="lnum">22</span>  <span class="tok-fn">digitalWrite</span>(TRIG, LOW);</div>
+                <div class="ln" data-s5="0"><span class="lnum">23</span>  <span class="tok-fn">delayMicroseconds</span>(<span class="tok-num">2</span>);</div>
+                <div class="ln"><span class="lnum">24</span></div>
+                <div class="ln" data-s5="1"><span class="lnum">25</span>  <span class="tok-fn">digitalWrite</span>(TRIG, HIGH);</div>
+                <div class="ln" data-s5="1"><span class="lnum">26</span>  <span class="tok-fn">delayMicroseconds</span>(<span class="tok-num">10</span>);</div>
+                <div class="ln" data-s5="2"><span class="lnum">27</span>  <span class="tok-fn">digitalWrite</span>(TRIG, LOW);</div>
+              </div>
+            </div>
+
+            <div class="scope-box">
+              <div class="scope-head">
+                <span class="scope-title">OSCILLOSCOPE • PIN D7 (TRIG)</span>
+                <button class="btn blue" style="padding:8px 16px;font-size:16px;" id="btnFireTrig">▶ ابعت نبضة 10µs دلوقتي</button>
+              </div>
+              <svg viewBox="0 0 760 190" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1px solid var(--line);">
+                <line x1="40" y1="45" x2="720" y2="45" stroke="#e2e8f0" stroke-dasharray="5 5"/>
+                <line x1="40" y1="140" x2="720" y2="140" stroke="#e2e8f0" stroke-dasharray="5 5"/>
+                <text x="16" y="50" fill="#64748b" font-family="JetBrains Mono" font-size="14" font-weight="700">5V</text>
+                <text x="16" y="145" fill="#64748b" font-family="JetBrains Mono" font-size="14" font-weight="700">0V</text>
+                <path d="M55 140 H185 V45 H485 V140 H705" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linejoin="round"/>
+                <path id="trigWave" d="M55 140 H185 V45 H485 V140 H705" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" class="draw-line on"/>
+                <circle id="trigPulseDot" cx="55" cy="140" r="10" fill="#dc2626" opacity="0"/>
+                <text x="120" y="172" fill="#475569" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LOW • 2 µs</text>
+                <rect x="275" y="12" width="120" height="26" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+                <text x="335" y="30" fill="#1e3a8a" font-family="JetBrains Mono" font-size="15" font-weight="700" text-anchor="middle">HIGH • 10 µs</text>
+                <text x="595" y="172" fill="#475569" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LOW → يطلق الموجة!</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;gap:16px;">
+            <div class="card beat-item blue" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h"><h3>أولاً: تصفير <span class="ic blue">2 µs</span></h3><span class="badge gray">سطر 22–23</span></div>
+              <p>قبل ما نبعت النبضة، نضمن إن الخط نايم على <b>LOW</b> لمدة 2 ميكروثانية — عشان الحافة الصاعدة (Rising Edge) تكون نضيفة ومفيش تداخل من دورة سابقة.</p>
+            </div>
+            <div class="card beat-item blue" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h"><h3>ثانياً: نبضة <span class="ic blue">10 µs HIGH</span></h3><span class="badge blue">سطر 25–26</span></div>
+              <p>الـ Datasheet بتشترط نبضة <b>≥ 10 ميكروثانية</b> عشان شريحة الحساس تبدأ دورة القياس الداخلية.</p>
+            </div>
+            <div class="card beat-item" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h"><h3>ثالثاً: قفل الخط → 8 نبضات 40 kHz!</h3><span class="badge">سطر 27</span></div>
+              <p>أول ما تنزل <span class="ic">TRIG</span> لـ <b>LOW</b>، الحساس يطلق <b>8 دورات 40 kHz</b> (مدتها 8 × 25µs = <b>200 µs</b>) وبعدين يرفع <b>ECHO</b> تلقائياً!</p>
+            </div>
+            <div class="card white" style="padding:14px 20px;">
+              <svg viewBox="0 0 600 90" style="width:100%;height:auto;">
+                <rect x="16" y="18" width="90" height="54" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                <text x="61" y="51" fill="#1e3a8a" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">TX (T)</text>
+                <g id="trigBurst" transform="translate(118,45)" opacity="0.25">
+                  <path d="M0 0 C6 -26,12 -26,18 0 C24 26,30 26,36 0 C42 -26,48 -26,54 0 C60 26,66 26,72 0 C78 -26,84 -26,90 0 C96 26,102 26,108 0 C114 -26,120 -26,126 0 C132 26,138 26,144 0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <text x="415" y="42" fill="#0f172a" font-family="Cairo" font-size="18" font-weight="700" text-anchor="middle">8 نبضات 40 kHz (200 µs)</text>
+                <text x="415" y="66" fill="#64748b" font-family="JetBrains Mono" font-size="13" text-anchor="middle">1 cycle = 1 / 40,000 s = 25 µs</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="8"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">8 cycles @ 40 kHz = 200 µs ultrasonic burst</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 09: DUAL TIMING, PULSEIN & TIMEOUT ==================== -->
+    <div class="pagewrap" id="pw9">
+      <section class="slide" data-slide="9">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 29 – 36 • ECHO &amp; TIMEOUT</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">قراءة الصدى <span class="a">pulseIn()</span> والـ Timeout</h2>
+            <p class="slide-sub">مخطط توقيت كامل بيجمع <b>TRIG</b> + <b>الموجة</b> + <b>ECHO</b> في صورة واحدة!</p>
+          </div>
+          <div class="slide-num"><b>09</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="col-stack st" style="--d:.08s;gap:14px;">
+            <div class="code-win" style="flex:0 0 auto;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname">loop() — Echo &amp; Safety Check</span>
+                <span class="wtag">LINES 29–36</span>
+              </div>
+              <div class="code-body" style="font-size:21px;line-height:1.72;padding:12px 0;" id="s6Code">
+                <div class="ln" data-s6="0"><span class="lnum">29</span>  duration = <span class="tok-fn">pulseIn</span>(ECHO, HIGH, <span class="tok-num">30000UL</span>);</div>
+                <div class="ln"><span class="lnum">30</span></div>
+                <div class="ln" data-s6="1"><span class="lnum">31</span>  <span class="tok-kw">if</span> (duration == <span class="tok-num">0</span>) {</div>
+                <div class="ln" data-s6="1"><span class="lnum">32</span>    <span class="tok-fn">digitalWrite</span>(BUZZER, LOW);</div>
+                <div class="ln" data-s6="1"><span class="lnum">33</span>    Serial.<span class="tok-fn">println</span>(<span class="tok-str">"No Echo"</span>);</div>
+                <div class="ln" data-s6="1"><span class="lnum">34</span>    <span class="tok-fn">delay</span>(<span class="tok-num">100</span>);</div>
+                <div class="ln" data-s6="2"><span class="lnum">35</span>    <span class="tok-kw">return</span>;</div>
+                <div class="ln" data-s6="1"><span class="lnum">36</span>  }</div>
+              </div>
+            </div>
+
+            <!-- Dual Channel Complete Timing Diagram -->
+            <div class="scope-box" style="padding:14px 18px;">
+              <div class="scope-head" style="margin-bottom:8px;">
+                <span class="scope-title">COMPLETE HC-SR04 TIMING DIAGRAM</span>
+                <span class="badge" id="echoBadge">duration = 1166 µs (~20 cm)</span>
+              </div>
+              <svg viewBox="0 0 740 215" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1px solid var(--line);">
+                <!-- CH1: TRIG -->
+                <text x="14" y="40" fill="#1d4ed8" font-family="JetBrains Mono" font-size="13" font-weight="700">TRIG</text>
+                <path d="M70 50 H110 V20 H150 V50 H710" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+                <text x="130" y="14" fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10µs</text>
+
+                <!-- CH2: 40kHz Burst -->
+                <text x="14" y="100" fill="#b45309" font-family="JetBrains Mono" font-size="13" font-weight="700">40kHz</text>
+                <line x1="70" y1="100" x2="155" y2="100" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M155 100 C160 80,165 80,170 100 C175 120,180 120,185 100 C190 80,195 80,200 100 C205 120,210 120,215 100 C220 80,225 80,230 100 C235 120,240 120,245 100 C250 80,255 80,260 100" fill="none" stroke="#d97706" stroke-width="3.5"/>
+                <line x1="260" y1="100" x2="710" y2="100" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="208" y="130" fill="#b45309" font-family="JetBrains Mono" font-size="11" text-anchor="middle">8 pulses</text>
+
+                <!-- CH3: ECHO -->
+                <text x="14" y="170" fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700">ECHO</text>
+                <path id="echoScopePath" d="M70 182 H265 V146 H560 V182 H710" fill="none" stroke="#047857" stroke-width="4.5" stroke-linejoin="round"/>
+                <rect id="echoMeasureBox" x="265" y="140" width="295" height="48" fill="rgba(4,120,87,0.08)" stroke="#047857" stroke-dasharray="5 4"/>
+                <text id="echoScopeLbl" x="412" y="204" fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">duration = pulseIn() بيقيس العرض ده</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;gap:11px;justify-content:flex-start;">
+            <div style="display:flex;gap:10px;">
+              <button class="btn active-tab" id="echoOkBtn" onclick="setEchoScenario('ok')">✓ في جسم (صدى راجع)</button>
+              <button class="btn ghost" id="echoFailBtn" onclick="setEchoScenario('none')">✕ مفيش جسم (No Echo)</button>
+            </div>
+
+            <div class="card beat-item" style="padding:16px 20px;" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h" style="margin-bottom:6px;"><h3 style="font-size:23px;">شرح <span class="ic">pulseIn(pin, state, timeout)</span></h3><span class="badge amber">30000UL</span></div>
+              <p style="font-size:19.5px;line-height:1.5;">بتستنى بن <b>ECHO</b> يطلع <b>HIGH</b>، وتشغّل ستوب ووتش دقيقة بالميكروثانية لحد ما ينزل <b>LOW</b>! الحد الأقصى <b>30,000 µs (30ms)</b> ≈ <b>5.1 متر</b>، وحرفا <b>UL</b> يعني <code>unsigned long</code>.</p>
+            </div>
+
+            <div class="card beat-item red" style="padding:16px 20px;" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h" style="margin-bottom:6px;"><h3 style="font-size:23px;">لو <span class="ic red">duration == 0</span> يحصل إيه؟</h3><span class="badge red">NO ECHO</span></div>
+              <p style="font-size:19.5px;line-height:1.5;">معناها الـ 30ms خلصت ومفيش صدى رجع! نطفي البازر، نطبع <span class="ic red">"No Echo"</span>، ونستنى <b>100ms</b>.</p>
+            </div>
+
+            <div class="card beat-item amber" style="padding:16px 20px;" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h" style="margin-bottom:6px;"><h3 style="font-size:23px;">ليه <span class="ic amber">return;</span> أساسية هنا؟</h3><span class="badge amber">LINE 35</span></div>
+              <p style="font-size:19.5px;line-height:1.5;">بتخرج فوراً وترجع تبدأ <b>loop()</b> من الأول! من غيرها الكود هيحسب <b>0 × 0.0343 / 2 = 0 cm</b>… والبازر هيصفر غلط!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="9"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Default pulseIn timeout = 1,000,000 µs (1s) — 30000UL makes it 33× faster!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 10: DISTANCE MATH + TEMPERATURE ==================== -->
+    <div class="pagewrap" id="pw10">
+      <section class="slide" data-slide="10">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINE 38 • PHYSICS &amp; MATH</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">سر المعادلة: <span class="a">من الفيزياء للكود</span></h2>
+            <p class="slide-sub">اسحب الزمن <b>أو درجة حرارة الجو</b> وشوف سرعة الصوت والمسافة بيتغيروا إزاي لايف!</p>
+          </div>
+          <div class="slide-num"><b>10</b> / 18</div>
+        </header>
+
+        <div class="slide-body col-stack" style="gap:16px;">
+          <div class="formula-stage st" style="--d:.08s;padding:20px 28px;">
+            <div class="formula-big" style="font-size:36px;">
+              <span class="f-chip g">distance</span>
+              <span>=</span>
+              <span class="f-chip" id="calcDurChip">1166 µs</span>
+              <span>×</span>
+              <span class="f-chip b" id="calcSpeedChip">0.0343 cm/µs</span>
+              <span>÷</span>
+              <span class="f-chip a">2.0</span>
+              <span>=</span>
+              <span class="f-chip g" id="calcResChip">20.00 cm</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;margin-top:16px;direction:rtl;">
+              <div>
+                <div class="slider-row" style="margin-bottom:6px;font-size:18px;">
+                  <span>زمن الصدى <span class="ic">duration</span></span>
+                  <span class="mono" style="color:var(--blue);font-weight:700;" id="calcDurLbl">1166 µs</span>
+                </div>
+                <input type="range" class="pro-range" id="calcSlider" min="150" max="20000" step="10" value="1166">
+              </div>
+              <div>
+                <div class="slider-row" style="margin-bottom:6px;font-size:18px;">
+                  <span>🌡 حرارة الجو (سرعة الصوت)</span>
+                  <span class="mono" style="color:var(--amber);font-weight:700;" id="calcTempLbl">20°C (343.4 m/s)</span>
+                </div>
+                <input type="range" class="pro-range red-thumb" id="tempSlider" min="0" max="45" step="1" value="20">
+              </div>
+            </div>
+          </div>
+
+          <!-- Round trip visual -->
+          <div class="card white st" style="--d:.14s;padding:14px 26px;">
+            <svg viewBox="0 0 1560 142" style="width:100%;height:auto;">
+              <rect x="40" y="28" width="140" height="84" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+              <text x="110" y="66" fill="#1e3a8a" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">HC-SR04</text>
+              <text x="110" y="90" fill="#64748b" font-family="Cairo" font-size="15" font-weight="700" text-anchor="middle">الحساس</text>
+              <rect id="calcObj" x="520" y="20" width="44" height="102" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+              <text id="calcObjLbl" x="542" y="138" fill="#991b1b" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">20.0 cm</text>
+              <line id="goLine" x1="186" y1="48" x2="512" y2="48" stroke="#1d4ed8" stroke-width="5" class="wire-flow"/>
+              <text id="goTxt" x="349" y="36" fill="#1d4ed8" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">رايح (distance) →</text>
+              <line id="retLine" x1="512" y1="92" x2="186" y2="92" stroke="#047857" stroke-width="5" class="wire-flow"/>
+              <text id="retTxt" x="349" y="122" fill="#047857" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">← راجع (distance)</text>
+              <rect x="1220" y="16" width="310" height="108" rx="14" fill="#f4f7fb" stroke="#d5dee8"/>
+              <text x="1375" y="48" fill="#0f172a" font-family="Cairo" font-size="19" font-weight="700" text-anchor="middle">المسافة الكلية (ذهاب + عودة)</text>
+              <text id="calcTotalTxt" x="1375" y="78" fill="#1d4ed8" font-family="JetBrains Mono" font-size="22" font-weight="700" text-anchor="middle">40.00 cm</text>
+              <text id="calcOneWayTxt" x="1375" y="106" fill="#047857" font-family="JetBrains Mono" font-size="17" font-weight="700" text-anchor="middle">÷ 2 = 20.00 cm</text>
+            </svg>
+          </div>
+
+          <div class="st" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;--d:.20s;">
+            <div class="card beat-item blue" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h"><h3 style="font-size:23px;">الاشتقاق من <span class="ic blue">v = 343 m/s</span></h3></div>
+              <p style="font-size:19px;">343 م/ث × 100 = <b>34,300 سم/ث</b> ÷ 1,000,000 = <b>0.0343 سم/µs</b>! ومعلومة احترافية: <span class="ic blue">v = 331.3 + 0.606 × T</span> بتتغير مع حرارة الجو!</p>
+            </div>
+            <div class="card beat-item amber" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h"><h3 style="font-size:23px;">ليه <span class="ic amber">÷ 2.0</span> مش <span class="ic">÷ 2</span>؟</h3></div>
+              <p style="font-size:19px;">لأن الصوت قطع المسافة <b>مرتين</b> (رايح + راجع). و<b>2.0</b> بتأكد إن القسمة <b>Floating-Point</b> عشرية مش صحيحة.</p>
+            </div>
+            <div class="card beat-item" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h"><h3 style="font-size:23px;">صيغة تانية هتشوفها: <span class="ic">÷ 58.3</span></h3></div>
+              <p style="font-size:19px;">لأن <b>2 ÷ 0.0343 = 58.3</b>! يعني <code>duration / 58.3</code> بتدي نفس النتيجة بالظبط — معلومة ذهب للامتحانات!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="10"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">v(air) ≈ 331.3 + 0.606 × T(°C) m/s • 2 / 0.0343 ≈ 58.3</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 11: SERIAL MONITOR ==================== -->
+    <div class="pagewrap" id="pw11">
+      <section class="slide" data-slide="11">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 40 – 42 • SERIAL MONITOR</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">الطباعة على <span class="a">Serial Monitor</span></h2>
+            <p class="slide-sub">الفرق بين <span class="ic">print</span> و <span class="ic blue">println</span>، عدد الأرقام العشرية، وتأثير سرعة الـ Baud Rate!</p>
+          </div>
+          <div class="slide-num"><b>11</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="col-stack st" style="--d:.08s;gap:16px;">
+            <div class="code-win" style="flex:0 0 auto;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname">loop() — Serial Output</span>
+                <span class="wtag">LINES 40–42</span>
+              </div>
+              <div class="code-body" style="font-size:24px;line-height:1.85;" id="s8Code">
+                <div class="ln" data-s8="0"><span class="lnum">40</span>  Serial.<span class="tok-fn">print</span>(<span class="tok-str">"Distance: "</span>);</div>
+                <div class="ln" data-s8="1"><span class="lnum">41</span>  Serial.<span class="tok-fn">print</span>(distance);</div>
+                <div class="ln" data-s8="2"><span class="lnum">42</span>  Serial.<span class="tok-fn">println</span>(<span class="tok-str">" cm"</span>);</div>
+              </div>
+            </div>
+
+            <div class="card beat-item" data-beat="0" onclick="Deck.setBeat(0)">
+              <div class="card-h"><h3>1) النص الثابت بـ <span class="ic">print</span></h3><span class="badge">LINE 40</span></div>
+              <p>بيطبع <span class="ic">"Distance: "</span> ويسيب المؤشر <b>على نفس السطر</b> (لاحظ المسافة بعد النقطتين).</p>
+            </div>
+            <div class="card beat-item blue" data-beat="1" onclick="Deck.setBeat(1)">
+              <div class="card-h"><h3>2) قيمة المتغير + الدقة العشرية</h3><span class="badge blue">LINE 41</span></div>
+              <p>افتراضياً بتطبع <b>رقمين عشريين</b> (زي 24.51). لو عاوز رقم واحد اكتب: <span class="ic blue">Serial.print(distance, 1)</span>!</p>
+            </div>
+            <div class="card beat-item amber" data-beat="2" onclick="Deck.setBeat(2)">
+              <div class="card-h"><h3>3) الوحدة + سطر جديد</h3><span class="badge amber">LINE 42</span></div>
+              <p>كلمة <b>ln</b> معناها <b>New Line</b>: تطبع <span class="ic">" cm"</span> وبعدين تدوس <b>Enter</b> للقياس اللي بعده.</p>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;gap:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn active-tab" id="serGoodBtn" style="font-size:16px;padding:9px 14px;" onclick="setSerialMode('good')">✓ الصح (9600)</button>
+              <button class="btn ghost" id="serBadBtn" style="font-size:16px;padding:9px 14px;" onclick="setSerialMode('bad')">✕ كلهم println</button>
+              <button class="btn ghost" id="serBaudBtn" style="font-size:16px;padding:9px 14px;" onclick="setSerialMode('baud')">⚡ Baud غلط (115200)</button>
+            </div>
+            <div class="term-win" style="flex:1;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname" id="serFname">Serial Monitor — COM3 • 9600 baud</span>
+                <span class="wtag" id="serModeTag">CLEAN OUTPUT</span>
+              </div>
+              <div class="term-body" id="s8Term" style="font-size:25px;line-height:1.7;"></div>
+            </div>
+            <div class="egy-tip">
+              <span class="tip-ic">💡</span>
+              <span>لما يظهرلك رموز غريبة على الشاشة في المعمل، <b>99% من الوقت</b> سرعة الـ Baud Rate مختلفة عن <code>9600</code>!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="11"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Serial.print(x, 1) → 1 decimal • Serial.print(x, 0) → integer</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 12: IF / ELSE & BUZZER ==================== -->
+    <div class="pagewrap" id="pw12">
+      <section class="slide" data-slide="12">
+        <div class="bg-grid"></div>
+        <div class="bg-glow red"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">LINES 44 – 52 • DECISION LOGIC</div>
+              <span class="lvl-badge core">LEVEL 2 • CORE</span>
+            </div>
+            <h2 class="slide-title">قرار الإنذار: <span class="r">شغّل</span> ولا <span class="a">اطفي</span>؟</h2>
+            <p class="slide-sub">اسحب المسافة وشوف الشرط — وجرّب حالة <b>20.0 cm بالظبط!</b></p>
+          </div>
+          <div class="slide-num"><b>12</b> / 18</div>
+        </header>
+
+        <div class="slide-body grid-code-left">
+          <div class="col-stack st" style="--d:.08s;gap:16px;">
+            <div class="code-win" style="flex:0 0 auto;">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname">loop() — Decision &amp; Delay</span>
+                <span class="wtag">LINES 44–52</span>
+              </div>
+              <div class="code-body" style="font-size:23px;line-height:1.82;" id="s9Code">
+                <div class="ln" id="s9LnIf"><span class="lnum">44</span>  <span class="tok-kw">if</span> (distance &lt; SAFE_DISTANCE) {</div>
+                <div class="ln" id="s9LnOn"><span class="lnum">45</span>    <span class="tok-fn">digitalWrite</span>(BUZZER, HIGH);</div>
+                <div class="ln"><span class="lnum">46</span>  }</div>
+                <div class="ln"><span class="lnum">47</span>  <span class="tok-kw">else</span> {</div>
+                <div class="ln" id="s9LnOff"><span class="lnum">48</span>    <span class="tok-fn">digitalWrite</span>(BUZZER, LOW);</div>
+                <div class="ln"><span class="lnum">49</span>  }</div>
+                <div class="ln"><span class="lnum">50</span></div>
+                <div class="ln" id="s9LnDelay"><span class="lnum">51</span>  <span class="tok-fn">delay</span>(<span class="tok-num">100</span>);</div>
+                <div class="ln"><span class="lnum">52</span>}</div>
+              </div>
+            </div>
+
+            <div class="card white">
+              <div class="slider-row" style="margin-bottom:10px;">
+                <span>حرّك المسافة <span class="ic">distance</span></span>
+                <span class="mono" style="font-size:26px;font-weight:700;" id="s9DistVal">15.0 cm</span>
+              </div>
+              <input type="range" class="pro-range red-thumb" id="s9Slider" min="2" max="50" step="0.5" value="15">
+              <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn red" style="font-size:16px;padding:8px 14px;" onclick="setS9Dist(10)">جرب 10 cm (خطر)</button>
+                <button class="btn ghost" style="font-size:16px;padding:8px 14px;" onclick="setS9Dist(20)">جرب 20.0 cm (الحد!)</button>
+                <button class="btn soft" style="font-size:16px;padding:8px 14px;" onclick="setS9Dist(35)">جرب 35 cm (أمان)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;justify-content:center;gap:16px;">
+            <div class="flow-node on-blue" id="s9FlowCond">
+              <div class="mono" style="font-size:24px;" id="s9CondExpr">15.0 &lt; 20 → TRUE ✓</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div class="flow-node" id="s9FlowTrue">
+                <div style="font-size:16px;color:var(--muted);margin-bottom:6px;">لو الشرط صح (&lt; 20)</div>
+                <div class="mono" style="font-size:22px;font-weight:700;">BUZZER = HIGH</div>
+                <div style="margin-top:8px;font-size:20px;">🔊 صفارة الإنذار شغالة</div>
+              </div>
+              <div class="flow-node" id="s9FlowFalse">
+                <div style="font-size:16px;color:var(--muted);margin-bottom:6px;">لو الشرط غلط (≥ 20)</div>
+                <div class="mono" style="font-size:22px;font-weight:700;">BUZZER = LOW</div>
+                <div style="margin-top:8px;font-size:20px;">🔇 البازر ساكت (أمان)</div>
+              </div>
+            </div>
+            <div class="card white" style="padding:14px 18px;">
+              <table class="dt-table" style="font-size:17px;">
+                <thead><tr><th>المقارنة</th><th>عند 20.0 cm</th><th>النتيجة</th></tr></thead>
+                <tbody>
+                  <tr class="hi"><td class="mono-cell">distance &lt; 20</td><td>20 &lt; 20</td><td style="color:var(--accent);font-weight:700;">FALSE (الكود بتاعنا)</td></tr>
+                  <tr><td class="mono-cell">distance &lt;= 20</td><td>20 &lt;= 20</td><td style="color:var(--red);font-weight:700;">TRUE (كان هيصفر!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-h"><h3>إيه لازمة <span class="ic">delay(100);</span>؟</h3><span class="badge">≈ 10 Hz</span></div>
+              <p>بيمنع تداخل الصدى القديم مع القياس الجديد، وبيعمل حوالي <b>10 قياسات في الثانية</b> — ناعم وسريع ومريح للعين.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="12"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Strict &lt; vs Inclusive &lt;= — classic exam trap!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 13: FULL INTERACTIVE SIMULATOR ==================== -->
+    <div class="pagewrap" id="pw13">
+      <section class="slide" data-slide="13">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st" style="top:32px;">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">INTERACTIVE LAB • LIVE ARDUINO SIMULATOR</div>
+              <span class="lvl-badge pro">LEVEL 3 • PRO</span>
+            </div>
+            <h2 class="slide-title" style="font-size:44px;">المحاكي <span class="a">التفاعلي الكامل</span></h2>
+            <p class="slide-sub" style="font-size:20px;">اسحب الجسم، غير حد الأمان، شغّل الوضع البطيء أو الصوت وشوف كل سطر بيتنفذ لايف!</p>
+          </div>
+          <div class="slide-num"><b>13</b> / 18</div>
+        </header>
+
+        <div class="slide-body" style="top:164px;bottom:86px;">
+          <div class="sim-grid">
+            <div class="sim-left">
+              <div class="sim-stage-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <div class="sim-controls">
+                    <button class="btn" style="padding:8px 16px;font-size:16px;" id="simPlayBtn">⏸ إيقاف مؤقت</button>
+                    <button class="btn soft" style="padding:8px 14px;font-size:16px;" id="simSlowBtn">🐢 خطوة خطوة</button>
+                    <button class="btn red" style="padding:8px 14px;font-size:16px;" id="simNoEchoBtn">🚫 شيل الجسم (No Echo)</button>
+                    <button class="btn ghost" style="padding:8px 14px;font-size:16px;" id="simSoundBtn">🔇 صوت البازر: مقفول</button>
+                  </div>
+                  <span class="badge" id="simStatusBadge">SAFE • LOW</span>
+                </div>
+
+                <svg viewBox="0 0 920 196" class="sim-track-svg" id="simSvg" style="background:#fff;border:1px solid var(--line);border-radius:14px;">
+                  <line x1="175" y1="162" x2="880" y2="162" stroke="#cbd5e1" stroke-width="2"/>
+                  <text x="175" y="182" fill="#64748b" font-family="JetBrains Mono" font-size="12" text-anchor="middle">0 cm</text>
+                  <text x="316" y="182" fill="#64748b" font-family="JetBrains Mono" font-size="12" text-anchor="middle">20 cm</text>
+                  <text x="528" y="182" fill="#64748b" font-family="JetBrains Mono" font-size="12" text-anchor="middle">50 cm</text>
+                  <text x="880" y="182" fill="#64748b" font-family="JetBrains Mono" font-size="12" text-anchor="end">100 cm</text>
+                  <line id="simSafeLine" x1="316" y1="18" x2="316" y2="162" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/>
+                  <rect id="simSafeZone" x="175" y="18" width="141" height="144" fill="rgba(220,38,38,0.05)"/>
+                  <text id="simSafeTxt" x="316" y="14" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">SAFE=20</text>
+                  <rect x="18" y="34" width="96" height="120" rx="12" fill="#0f766e" stroke="#115e59" stroke-width="3"/>
+                  <text x="66" y="58" fill="#5eead4" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">UNO</text>
+                  <circle id="ledTrig" cx="42" cy="84" r="7" fill="#1e293b" stroke="#93c5fd" stroke-width="2"/>
+                  <text x="56" y="88" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D7</text>
+                  <circle id="ledEcho" cx="42" cy="108" r="7" fill="#1e293b" stroke="#6ee7b7" stroke-width="2"/>
+                  <text x="56" y="112" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D6</text>
+                  <circle id="ledBuzz" cx="42" cy="132" r="7" fill="#1e293b" stroke="#fca5a5" stroke-width="2"/>
+                  <text x="56" y="136" fill="#e2e8f0" font-family="JetBrains Mono" font-size="10">D8</text>
+                  <rect x="128" y="46" width="47" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <circle cx="151" cy="74" r="13" fill="#1e293b"/>
+                  <text x="151" y="78" fill="#60a5fa" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">T</text>
+                  <circle cx="151" cy="116" r="13" fill="#1e293b"/>
+                  <text x="151" y="120" fill="#34d399" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">R</text>
+                  <circle id="simWaveTx" cx="180" cy="74" r="7" fill="#1d4ed8" opacity="0"/>
+                  <circle id="simWaveRx" cx="180" cy="116" r="7" fill="#047857" opacity="0"/>
+                  <g id="simObstacle">
+                    <rect x="420" y="28" width="38" height="128" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+                    <text x="439" y="96" fill="#991b1b" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 439 96)">OBJECT</text>
+                  </g>
+                  <g transform="translate(870,42)">
+                    <circle id="simBuzzHalo" r="22" fill="none" stroke="#dc2626" stroke-width="3" opacity="0"/>
+                    <circle id="simBuzzCore" r="15" fill="#334155"/>
+                    <text x="0" y="34" fill="#475569" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" id="simBuzzTxt">OFF</text>
+                  </g>
+                </svg>
+
+                <div class="sim-sliders">
+                  <div class="slider-wrap">
+                    <div class="slider-row"><span>مسافة الجسم الحقيقية</span><span class="mono" style="color:var(--blue);" id="simDistLbl">35 cm</span></div>
+                    <input type="range" class="pro-range" id="simDistSlider" min="2" max="100" step="0.5" value="35">
+                  </div>
+                  <div class="slider-wrap">
+                    <div class="slider-row"><span>حد الأمان <span class="ic" style="font-size:14px;">SAFE</span></span><span class="mono" style="color:var(--red);" id="simSafeLbl">20 cm</span></div>
+                    <input type="range" class="pro-range red-thumb" id="simSafeSlider" min="5" max="60" step="1" value="20">
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-metrics">
+                <div class="metric-pill" id="mDurPill"><div class="mk">duration (µs)</div><div class="mv" id="mDur">2041</div></div>
+                <div class="metric-pill" id="mDistPill"><div class="mk">distance (cm)</div><div class="mv" id="mDist">35.00</div></div>
+                <div class="metric-pill" id="mCondPill"><div class="mk">dist &lt; SAFE</div><div class="mv" id="mCond">false</div></div>
+                <div class="metric-pill" id="mBuzzPill"><div class="mk">BUZZER (D8)</div><div class="mv" id="mBuzz">LOW</div></div>
+              </div>
+
+              <div class="term-win sim-serial">
+                <div class="win-bar" style="height:36px;">
+                  <i></i><i></i><i></i>
+                  <span class="fname" style="font-size:14px;">Serial Monitor — 9600 baud (Live)</span>
+                  <button class="btn ghost" style="margin-left:auto;padding:3px 10px;font-size:12px;" onclick="clearSimSerial()">مسح</button>
+                </div>
+                <div class="term-body" id="simSerialOut" style="font-size:17px;padding:10px 18px;line-height:1.45;"></div>
+              </div>
+            </div>
+
+            <div class="code-win">
+              <div class="win-bar" style="height:40px;">
+                <i></i><i></i><i></i>
+                <span class="fname" style="font-size:15px;">Execution Trace — السطر الشغال دلوقتي</span>
+                <span class="wtag" id="simPhaseTag">IDLE</span>
+              </div>
+              <div class="code-body compact" id="simCodeBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="13"></div>
+          <div style="font-family:var(--ar);font-size:20px;font-weight:600;color:var(--ink);direction:rtl;unicode-bidi:isolate;" id="simExplainBar">الكود شغال في حلقة لا نهائية loop()</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 14: PRO CONCEPTS (DEAD ZONE, NOISE, BUZZER, MILLIS) ==================== -->
+    <div class="pagewrap" id="pw14">
+      <section class="slide" data-slide="14">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">PRO ENGINEERING • REAL-WORLD LIMITS</div>
+              <span class="lvl-badge pro">LEVEL 3 • PRO</span>
+            </div>
+            <h2 class="slide-title">أسرار المحترفين: <span class="a">المشاكل الواقعية وحلولها</span></h2>
+            <p class="slide-sub">الحاجات اللي بتفرق بين كود «شغال في الكلاس» وكود «مهندس embedded حقيقي»!</p>
+          </div>
+          <div class="slide-num"><b>14</b> / 18</div>
+        </header>
+
+        <div class="slide-body col-stack" style="top:206px;gap:16px;">
+          <div class="compare-2 st" style="--d:.08s;">
+            <div class="card white">
+              <div class="card-h"><h3>1) المنطقة الميتة &amp; الضوضاء (Dead Zone &amp; Noise)</h3><span class="badge red">&lt; 2 cm</span></div>
+              <p>أقرب من <b>2 سم</b>، الصدى بيرجع قبل ما الموجة تخلص فيطلع قراءة مخرفة! وكمان ممكن القراءة تتهز <b>±0.5 سم</b> (مثلاً 19.7 ثم 20.3 فتلاقي البازر بيرعش!).</p>
+              <div class="egy-tip" style="margin-top:12px;padding:12px 16px;font-size:18px;">
+                <span class="tip-ic">🛠</span>
+                <span><b>الحل الاحترافي (Hysteresis):</b> شغّل البازر عند <b>&lt; 20</b> واطفيه عند <b>&gt; 22</b> — عمره ما هيرعش عند الحد!</span>
+              </div>
+            </div>
+
+            <div class="card white">
+              <div class="card-h"><h3>2) Active Buzzer vs Passive Buzzer</h3><span class="badge blue">HARDWARE</span></div>
+              <table class="dt-table" style="font-size:17px;">
+                <thead><tr><th>الميزة</th><th>Active (الكود بتاعنا)</th><th>Passive</th></tr></thead>
+                <tbody>
+                  <tr><td>طريقة التشغيل</td><td class="mono-cell">digitalWrite(HIGH)</td><td class="mono-cell">tone(pin, freq)</td></tr>
+                  <tr><td>الصوت</td><td>نغمة واحدة ثابتة</td><td>نغمات وألحان مختلفة</td></tr>
+                  <tr><td>الدائرة الداخلية</td><td>فيه oscillator مدمج</td><td>سماعة بيزو فقط</td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:17.5px;margin-top:10px;">لو وصلت <b>Passive Buzzer</b> بكودنا هيطلع «تك» خفيفة ومش هيصفر! لازم Active أو تستخدم <span class="ic blue">tone()</span>.</p>
+            </div>
+          </div>
+
+          <!-- delay vs millis -->
+          <div class="card white st" style="--d:.16s;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;">
+            <div class="card-h" style="margin-bottom:0;">
+              <h3>3) ليه المحترفين بيهربوا من <span class="ic red">delay(100)</span> ويستخدموا <span class="ic">millis()</span>؟</h3>
+              <span class="badge amber">NON-BLOCKING</span>
+            </div>
+            <div class="compare-2">
+              <div style="background:var(--red-soft);border:1px solid var(--red-line);border-radius:16px;padding:16px 20px;">
+                <h4 style="font-size:21px;color:#991b1b;">✕ باستخدام delay(100) (Blocking)</h4>
+                <p style="font-size:18px;color:#7f1d1d;margin-top:4px;">المعالج <b>بيقف متجمد تماماً</b> طول الـ 100ms — لا يقرأ زرار ولا يشغل شاشة ولا يرد على بلوتوث!</p>
+                <div class="block-timeline">
+                  <div class="bt-seg" style="width:14%;background:#1d4ed8;">READ</div>
+                  <div class="bt-seg" style="width:86%;background:#dc2626;">FROZEN — delay(100)</div>
+                </div>
+              </div>
+              <div style="background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:16px;padding:16px 20px;">
+                <h4 style="font-size:21px;color:#065f46;">✓ باستخدام millis() (Non-blocking)</h4>
+                <p style="font-size:18px;color:#064e3b;margin-top:4px;">بتبص في الساعة كل لفة: «عدّى 100ms؟ لو لأ، نفذ باقي المهام (زرار / شاشة / موتور)!»</p>
+                <div class="block-timeline">
+                  <div class="bt-seg" style="width:14%;background:#047857;">READ</div>
+                  <div class="bt-seg" style="width:28%;background:#1d4ed8;">BTN</div>
+                  <div class="bt-seg" style="width:28%;background:#d97706;">LCD</div>
+                  <div class="bt-seg" style="width:30%;background:#0f766e;">MOTOR</div>
+                </div>
+              </div>
+            </div>
+            <div class="code-win" style="box-shadow:none;">
+              <div class="code-body" style="font-size:19px;padding:10px 0;line-height:1.55;">
+                <div class="ln"><span class="lnum">1</span><span class="tok-kw">if</span> (<span class="tok-fn">millis</span>() - lastRead &gt;= <span class="tok-num">100</span>) { lastRead = <span class="tok-fn">millis</span>();  <span class="tok-cm">/* read sensor here — non-blocking! */</span> }</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="14"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Hysteresis • Active vs Passive • Non-blocking millis()</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 15: PRO UPGRADES ==================== -->
+    <div class="pagewrap" id="pw15">
+      <section class="slide" data-slide="15">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">PRO UPGRADES • COPY-READY MODULES</div>
+              <span class="lvl-badge pro">LEVEL 3 • PRO</span>
+            </div>
+            <h2 class="slide-title">3 ترقيات <span class="b">احترافية</span> تاخد بيها الفول مارك!</h2>
+            <p class="slide-sub">اختار أي ترقية وشوف الكود الجاهز والشرح باللهجة المصرية — وتقدر تنسخه بضغطة واحدة</p>
+          </div>
+          <div class="slide-num"><b>15</b> / 18</div>
+        </header>
+
+        <div class="slide-body col-stack" style="gap:16px;">
+          <div class="st" style="display:flex;justify-content:space-between;align-items:center;gap:12px;--d:.06s;">
+            <div class="upg-tabs" id="upgTabs"></div>
+            <button class="btn soft" style="font-size:17px;padding:10px 18px;" onclick="copyUpgradeCode()">📋 نسخ كود الترقية</button>
+          </div>
+
+          <div class="grid-code-wide st" style="--d:.12s;flex:1;min-height:0;">
+            <div class="code-win">
+              <div class="win-bar">
+                <i></i><i></i><i></i>
+                <span class="fname" id="upgFname">parking_sensor.ino</span>
+                <span class="wtag" id="upgBadge">UPGRADE 01</span>
+              </div>
+              <div class="code-body" id="upgCode" style="font-size:19.5px;line-height:1.62;padding:16px 22px;white-space:pre;"></div>
+            </div>
+
+            <div class="col-stack" style="justify-content:center;gap:16px;">
+              <div class="card accent">
+                <div class="card-h"><h3 id="upgTitle">عنوان الترقية</h3></div>
+                <p id="upgDesc" style="font-size:21px;line-height:1.65;"></p>
+              </div>
+              <div class="card white">
+                <h4 style="font-size:21px;margin-bottom:8px;">⭐ إيه الجديد اللي هتتعلمه منها؟</h4>
+                <ul id="upgBullets" style="padding-right:22px;display:grid;gap:8px;font-size:19.5px;line-height:1.5;color:var(--muted);"></ul>
+              </div>
+              <div class="egy-tip blue" style="font-size:19px;">
+                <span class="tip-ic">🎓</span>
+                <span>تقدر تدمج الـ 3 ترقيات مع بعض وتعمل <b>مشروع Smart Parking Sensor متكامل</b>!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="15"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Level up: map() + tone() • Multi-zone LEDs • Moving Average</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 16: COMMON BUGS ==================== -->
+    <div class="pagewrap" id="pw16">
+      <section class="slide" data-slide="16">
+        <div class="bg-grid"></div>
+        <div class="bg-glow red"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">DEBUGGING • TOP 5 LAB MISTAKES</div>
+              <span class="lvl-badge pro">LEVEL 3 • PRO</span>
+            </div>
+            <h2 class="slide-title">أشهر <span class="r">5 أخطاء</span> في المعمل والامتحان</h2>
+            <p class="slide-sub">اضغط على أي خطأ عشان تشوف الكود الغلط vs التصحيح باللهجة المصرية</p>
+          </div>
+          <div class="slide-num"><b>16</b> / 18</div>
+        </header>
+
+        <div class="slide-body col-stack" style="gap:20px;">
+          <div class="bug-tabs st" style="--d:.08s;" id="bugTabs"></div>
+          <div class="grid-2 st" style="--d:.16s;height:auto;flex:1;">
+            <div class="card red" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card-h"><h3 id="bugTitle">الخطأ</h3><span class="badge red">✕ WRONG</span></div>
+              <div class="code-win" style="box-shadow:none;">
+                <div class="code-body" id="bugBadCode" style="font-size:21px;padding:18px 22px;color:#991b1b;background:#fff5f5;white-space:pre;"></div>
+              </div>
+              <p id="bugWhy" style="font-size:22px;color:#7f1d1d;"></p>
+            </div>
+            <div class="card accent" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card-h"><h3>الحل الصح ✓</h3><span class="badge">✓ FIXED</span></div>
+              <div class="code-win" style="box-shadow:none;">
+                <div class="code-body" id="bugGoodCode" style="font-size:21px;padding:18px 22px;color:#065f46;background:#f0fdf4;white-space:pre;"></div>
+              </div>
+              <p id="bugFixText" style="font-size:22px;color:#064e3b;"></p>
+            </div>
+          </div>
+          <div class="egy-tip amber st" style="--d:.22s;padding:16px 24px;font-size:20px;">
+            <span class="tip-ic">🔍</span>
+            <span><b>طريقة تصليح أي دايرة بسرعة (Debugging Order):</b> ① راجع <span class="ic">5V</span> و <span class="ic">GND</span> ← ② راجع <span class="ic blue">TRIG/ECHO</span> ← ③ اتأكد من <span class="ic">9600 baud</span> ← ④ اطبع <span class="ic amber">duration</span> قبل ما تحسب <span class="ic">distance</span>!</span>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="16"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Debug methodically: Power → Wiring → Serial → Raw duration</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 17: TRACE THE CODE CHALLENGES ==================== -->
+    <div class="pagewrap" id="pw17">
+      <section class="slide" data-slide="17">
+        <div class="bg-grid"></div>
+        <div class="bg-glow blue"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">EXAM PRACTICE • TRACE THE CODE</div>
+              <span class="lvl-badge master">LEVEL 4 • MASTER</span>
+            </div>
+            <h2 class="slide-title">تحدي الامتحان: <span class="b">تتبّع الكود</span> بعينك!</h2>
+            <p class="slide-sub">احسب الناتج في دماغك الأول — وبعدين دوس «اكشف الحل» عشان تتأكد</p>
+          </div>
+          <div class="slide-num"><b>17</b> / 18</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="trace-grid st" style="--d:.08s;" id="traceGrid"></div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="17"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">SAFE_DISTANCE = 20 • distance = duration × 0.0343 / 2.0</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 18: 10-QUESTION MASTER QUIZ ==================== -->
+    <div class="pagewrap" id="pw18">
+      <section class="slide" data-slide="18">
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+        <header class="slide-head st">
+          <div class="head-title-group">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="kicker">FINAL MASTERY • 10-QUESTION QUIZ</div>
+              <span class="lvl-badge master">LEVEL 4 • MASTER</span>
+            </div>
+            <h2 class="slide-title">الاختبار الشامل: <span class="a">10 أسئلة</span> من الصفر للاحتراف</h2>
+            <p class="slide-sub">أسئلة نظري وعملي وفيزياء — كل إجابة بتتشرحلك فوراً باللهجة المصرية!</p>
+          </div>
+          <div class="slide-num"><b>18</b> / 18</div>
+        </header>
+
+        <div class="slide-body quiz-wrap">
+          <div class="quiz-q-card st" style="--d:.08s;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <span class="badge" id="qProgBadge">سؤال 1 من 10</span>
+                <span class="badge blue" id="qScoreBadge">النتيجة: 0 / 10</span>
+              </div>
+              <div class="quiz-q-text" id="qText" style="font-size:29px;">جاري تحميل السؤال...</div>
+              <div class="quiz-opts" id="qOpts"></div>
+              <div class="quiz-feedback" id="qFeedback"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+              <button class="btn ghost" id="qResetBtn" onclick="Quiz.reset()">↻ إعادة الاختبار</button>
+              <button class="btn" id="qNextBtn" onclick="Quiz.next()" disabled>السؤال اللي بعده ←</button>
+            </div>
+          </div>
+
+          <div class="col-stack st" style="--d:.16s;gap:16px;">
+            <div class="card accent">
+              <div class="card-h"><h3>الزتونة النهائية في 7 نقط</h3><span class="badge">CHEAT SHEET</span></div>
+              <ul style="padding-right:22px;display:grid;gap:9px;font-size:19.5px;line-height:1.48;color:var(--ink);">
+                <li><b>40 kHz</b> فوق صوتي، مدى <b>2–400 cm</b>، زاوية <b>~15°</b></li>
+                <li><b>TRIG=7</b> (OUT) / <b>ECHO=6</b> (IN) / <b>BUZZER=8</b> (OUT)</li>
+                <li>نبضة <span class="ic">LOW 2µs</span> ← <span class="ic blue">HIGH 10µs</span> ← <span class="ic">LOW</span></li>
+                <li><span class="ic">pulseIn(ECHO, HIGH, 30000UL)</span> بترجع <span class="ic blue">unsigned long</span></li>
+                <li>لو <span class="ic red">duration == 0</span> → اطفي البازر، اطبع No Echo، اعمل <b>return</b></li>
+                <li><span class="ic">distance = duration * 0.0343 / 2.0</span> (أو <span class="ic">÷ 58.3</span>)</li>
+                <li>للاحتراف: <b>Hysteresis</b> + <b>millis()</b> + <b>Moving Average</b></li>
+              </ul>
+            </div>
+
+            <div class="card white" style="display:flex;flex-direction:column;gap:12px;">
+              <h3>نسخة الكود المشروح جاهزة معاك</h3>
+              <p style="font-size:19px;">انسخ الكود كامل بتعليقات مصرية أو افتح لوحة الملخص (<span class="ic">P</span>) في أي شريحة.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn" style="font-size:18px;" onclick="copyCommentedCode()">📋 نسخ الكود المشروح</button>
+                <button class="btn soft" style="font-size:18px;" onclick="toggleTeachPanel(true)">📖 ملخص المذاكرة</button>
+              </div>
+            </div>
+
+            <div class="egy-tip">
+              <span class="tip-ic">🏆</span>
+              <span>لو جبت <b>8/10 أو أكتر</b>، أنت رسمياً فاهم الموضوع من الصفر للاحتراف!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <div class="stage-dots" data-dots="18"></div>
+          <div class="mono" style="font-size:18px;color:var(--muted);">Press M for 18-Slide Map • P for Study Notes</div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== GLOBAL FLOATING HUD DOCK ===== -->
+<nav class="hud-dock" aria-label="Deck controls">
+  <button class="hud-btn" onclick="Deck.prev()" title="السابق (←)">◀ السابق</button>
+  <span class="hud-counter" id="hudCounter">01 / 18</span>
+  <button class="hud-btn primary" onclick="Deck.next()" title="التالي (→ أو Space)">التالي ▶</button>
+  <span class="hud-sep"></span>
+  <button class="hud-btn" onclick="toggleOverview()" title="كل الشرائح (M)">📑 الشرائح</button>
+  <button class="hud-btn" id="hudNotesBtn" onclick="toggleTeachPanel()" title="ملخص المذاكرة (P)">📖 ملخص</button>
+  <button class="hud-btn" id="hudFullBtn" onclick="toggleFullscreen()" title="ملء الشاشة (F)">⛶</button>
+</nav>
+
+<!-- ===== STUDY NOTES SIDE PANEL (P) ===== -->
+<aside id="teachPanel" aria-label="Study Notes Panel">
+  <div class="tp-head">
+    <div>
+      <div class="tp-kicker" id="tpKicker">STUDY NOTES • SLIDE 01</div>
+      <div class="tp-title" id="tpTitle">ملخص الشريحة</div>
+    </div>
+    <button class="tp-close" onclick="toggleTeachPanel(false)">✕</button>
+  </div>
+  <div class="tp-body">
+    <div class="tp-sec">
+      <h4>💡 الزتونة باللهجة المصرية</h4>
+      <div class="tp-text" id="tpSummary"></div>
+    </div>
+    <div class="tp-sec">
+      <h4>🎯 نقط امتحان مهمة</h4>
+      <ul class="tp-list" id="tpTips"></ul>
+    </div>
+    <div class="tp-sec">
+      <h4>📄 الكود الكامل مع تعليقات مصرية</h4>
+      <pre class="tp-code" id="tpFullCode"></pre>
+    </div>
+  </div>
+  <div class="tp-actions">
+    <button class="btn" style="font-size:14px;padding:9px 14px;flex:1;" onclick="copyCommentedCode()">📋 نسخ الكود</button>
+    <button class="btn ghost" style="font-size:14px;padding:9px 14px;" onclick="toggleTeachPanel(false)">إغلاق</button>
+  </div>
+</aside>
+
+<!-- ===== SLIDE OVERVIEW MODAL (M) ===== -->
+<div id="overviewModal" onclick="if(event.target===this) toggleOverview(false)">
+  <div class="ov-box">
+    <div class="ov-head">
+      <h3>📑 خريطة الشرح الكاملة — 18 شريحة (من الصفر للاحتراف)</h3>
+      <button class="tp-close" onclick="toggleOverview(false)">✕</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
